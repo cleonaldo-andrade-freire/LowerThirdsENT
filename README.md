@@ -13,6 +13,13 @@ npm run dev          # reinicia automaticamente ao editar o server.js
 
 Porta diferente (PowerShell): `$env:PORT=3001; npm start`
 
+### Serviço do Windows (iniciar automaticamente com o PC)
+
+Para rodar em segundo plano sempre que o Windows ligar (sem precisar abrir o `iniciar.bat`):
+
+- **Instalar / atualizar:** clique duas vezes em `instalar-servico.bat` (aceite o aviso de Administrador). Ele instala o [NSSM](https://nssm.io/) via `winget` caso ainda não exista, registra o serviço `LowerThirdsENT` na porta `3000` (`localhost`) e salva os logs em `logs/`.
+- **Desinstalar:** execute `remover-servico.bat` como Administrador.
+
 ## OBS Studio
 
 | Onde | URL | Configuração |
@@ -38,7 +45,7 @@ Teste no navegador com fundo xadrez: `http://localhost:3000/overlay.html?preview
 | Excluir preset | `DELETE /api/presets/:id` |
 | Permutar dois slots | `POST /api/slots/swap?a=1&b=3` (ou JSON `{"a":1,"b":3}`) |
 | Alterar um slot (só os campos enviados) | `POST /api/slots/2?name=...&role=...` · `N = total+1` cria um slot novo |
-| Configurar vários slots de uma vez | `POST /api/slots/setup` + `{"slots":[{"name":"...","role":"..."},{...},{...}]}` (item 1 → slot 1; `null` ignora) |
+| Configurar vários slots de uma vez | `POST /api/slots/setup` + `{"slots":[{"name":"...","role":"..."},{...},{...}]}` (item 1 → slot 1; `null` ignora; sem `role`, os slots 1–3 recebem "Ministro de Louvor", "Orador" e "Mensagem"; `"id":"<id>"` põe um preset já cadastrado no slot, trocando de lugar com o atual; `"create":true` cadastra um novo e manda o atual para o fim) |
 | Upload de foto | `POST /api/upload` + `{"image":"data:image/png;base64,..."}` |
 | Estado atual | `GET /api/state` |
 
@@ -57,6 +64,6 @@ Lista de presets com **TAKE · Editar · Excluir** por slot, botão **+** para c
 
 **Permutar slots:** clique no número **#N** de um slot e depois no número de outro — os dois trocam de lugar (`Esc` cancela).
 
-**⚙ Slots 1–3:** preenche nome, função e foto dos três primeiros slots numa tela só (ex.: louvor, pregador, mensagem do culto). Modelo, posição, tamanho e auto-hide de cada slot são mantidos; um slot que ainda não existe é criado com o estilo do último.
+**⚙ Slots 1–3:** configura o culto numa tela só — **#1 Ministro de Louvor**, **#2 Orador**, **#3 Mensagem** (título). Basta informar o nome (ou o título) e a foto; a função já vem preenchida. Em **Slot usado** dá para escolher alguém já cadastrado para aquela posição (quem estava lá troca de lugar com ele) ou **➕ Novo cadastro** (o atual continua salvo no fim da lista). Modelo, posição, tamanho e auto-hide de cada slot são mantidos; um slot que ainda não existe é criado com o estilo do último.
 
 Atalhos: `Alt+C` abre "Slots 1–3" · `Alt+1..9` dispara o slot · `Ctrl+Shift+H` HIDE · `Alt+N` novo preset · `Ctrl+V` cola foto (abre "Novo preset" se o modal estiver fechado) · no modal: `Enter` salva, `Ctrl+Enter` salva e põe no ar, `Esc` fecha · arraste a linha para reordenar slots.

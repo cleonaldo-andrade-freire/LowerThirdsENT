@@ -225,12 +225,16 @@
   .setup-card.focus { border-color: var(--focus); }
   .setup-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
   .setup-head .slot { cursor: default; }
-  .setup-head .what { flex: 1; min-width: 0; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .setup-role { flex: 1; min-width: 0; font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .setup-card .what { margin: -4px 0 8px; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .setup-card .input { background: var(--panel); }
   .setup-media { display: flex; gap: 8px; align-items: center; }
   .setup-media .drop { width: 64px; height: 64px; font-size: 9.5px; }
   .setup-media .drop .hint svg { display: none; }
   .setup-media .note { flex: 1; font-size: 10.5px; color: var(--muted); }
+  .setup-card select.input { padding: 0 5px; }
+  .setup-moves { margin-top: 8px; font-size: 11.5px; color: #f0d58a; }
+  .setup-moves:empty { display: none; }
 
   /* ---------- Botão flutuante ---------- */
   .fab {
@@ -354,12 +358,14 @@
   <div id="setupModal" class="modal" aria-hidden="true">
     <form id="setupForm" class="sheet" role="dialog" aria-modal="true" aria-labelledby="setupTitle" autocomplete="off" novalidate>
       <div class="sheet-head">
-        <h2 id="setupTitle">Configurar slots 1–3</h2>
+        <h2 id="setupTitle">Configurar culto — slots 1–3</h2>
         <button type="button" class="x" data-close aria-label="Fechar">×</button>
       </div>
       <div class="sheet-body">
         <div id="setupGrid" class="setup-grid"></div>
-        <div class="hint-line">Modelo, posição, tamanho e auto-hide de cada slot são mantidos (edite pelo ✎ da lista). Slot vazio e sem nome é ignorado.
+        <div id="setupMoves" class="setup-moves"></div>
+        <div class="hint-line">Em <b>Slot usado</b>, escolha alguém já cadastrado para ficar nesta posição (quem estava troca de lugar com ele) ou <b>➕ Novo cadastro</b> (o atual continua salvo no fim da lista).
+          Modelo, posição, tamanho e auto-hide vêm do preset escolhido (edite pelo ✎ da lista).
           Foto: clique, arraste ou <span class="kbd">Ctrl+V</span> no cartão selecionado · <span class="kbd">Enter</span> salva · <span class="kbd">Esc</span> fecha</div>
       </div>
       <div class="sheet-foot">
@@ -550,7 +556,7 @@
     toast: $('toast'),
     btnSetup: $('btnSetup'), swapInfo: $('swapInfo'), swapCancel: $('swapCancel'),
     setupModal: $('setupModal'), setupForm: $('setupForm'), setupGrid: $('setupGrid'),
-    setupSave: $('setupSave'), setupFile: $('setupFile'),
+    setupSave: $('setupSave'), setupFile: $('setupFile'), setupMoves: $('setupMoves'),
   };
 
   let presets = [];
@@ -852,12 +858,20 @@
   els.swapCancel.addEventListener('click', cancelSwap);
 
   /* ================= Configurar slots 1–3 ================= */
-  const SETUP_COUNT = 3;
-  let setupCards = [];      // [{ card, name, role, drop, photo }]
+  // Função fixa de cada um dos 3 primeiros slots (vai no campo "Função / Cargo").
+  const SETUP_SLOTS = [
+    { role: 'Ministro de Louvor', nameLabel: 'Nome do ministro de louvor' },
+    { role: 'Orador', nameLabel: 'Nome do orador' },
+    { role: 'Mensagem', nameLabel: 'Título da mensagem' },
+  ];
+  const SETUP_COUNT = SETUP_SLOTS.length;
+  let setupCards = [];      // [{ card, select, name, role, drop, what, note, photo, sourceId }]
   let setupActive = 0;
   let setupTarget = 0;      // cartão que pediu o seletor de arquivo
   let setupBusy = false;
   const isSetupOpen = () => els.setupModal.classList.contains('open');
+  const styleLabel = (p) => (p ? `${TEMPLATE_LABEL[p.template] || p.template}${p.autoHide ? ` · ⏱ ${p.autoHide}s` : ''}` : '');
+  const slotOf = (id) => presets.findIndex((p) => p.id === id) + 1;
 
   function setupSetPhoto(i, src) {
     const c = setupCards[i];
@@ -877,14 +891,80 @@
     setupCards.forEach((c, k) => c.card.classList.toggle('focus', k === i));
   }
 
+  /** Coloca no cartão i os dados de um preset cadastrado (id) ou deixa em branco para um novo cadastro (null). */
+  function setupLoad(i, id) {
+    const c = setupCards[i];
+    const p = id ? presets.find((x) => x.id === id) : null;
+    c.sourceId = p ? p.id : null;
+    c.name.value = p?.name ?? '';
+    c.role.value = p?.role || SETUP_SLOTS[i].role;
+    setupSetPhoto(i, p?.photo ?? '');
+    c.name.classList.remove('invalid');
+  }
+
+  /** Copia o que está digitado no cartão (para trocar o conteúdo de dois cartões). */
+  const setupSnapshot = (c) => ({ sourceId: c.sourceId, name: c.name.value, role: c.role.value, photo: c.photo });
+  function setupRestore(i, s) {
+    const c = setupCards[i];
+    c.sourceId = s.sourceId;
+    c.name.value = s.name;
+    c.role.value = s.role;
+    setupSetPhoto(i, s.photo);
+  }
+
+  /** Simula a nova ordem (igual ao servidor) para avisar quem muda de número. */
+  function setupSimulate() {
+    const order = presets.map((p) => p.id);
+    setupCards.forEach((c, i) => {
+      if (c.sourceId) {
+        const j = order.indexOf(c.sourceId);
+        if (j !== -1 && i < order.length && j !== i) [order[i], order[j]] = [order[j], order[i]];
+      } else if (i < order.length) {
+        order.push(order[i]);
+        order[i] = null;   // novo cadastro
+      }
+    });
+    return order;
+  }
+
+  function setupRefresh() {
+    const order = setupSimulate();
+    setupCards.forEach((c, i) => {
+      // Lista de presets cadastrados para escolher
+      const opts = [new Option(i < presets.length ? '➕ Novo cadastro (o atual continua salvo)' : '➕ Novo cadastro', '')];
+      presets.forEach((p, k) => opts.push(new Option(`#${k + 1} · ${p.name}${p.role ? ` — ${p.role}` : ''}`, p.id)));
+      c.select.replaceChildren(...opts);
+      c.select.value = c.sourceId ?? '';
+
+      const src = c.sourceId ? presets.find((p) => p.id === c.sourceId) : null;
+      const styleFrom = src || presets[i] || presets.at(-1);
+      c.what.textContent = styleFrom ? `${styleLabel(styleFrom)}${src ? '' : ' (estilo do slot)'}` : 'Modelo padrão';
+      if (src) {
+        const from = slotOf(src.id);
+        c.note.textContent = from === i + 1 ? `Cadastrado no slot #${from}.` : `Vem do slot #${from}.`;
+      } else {
+        c.note.textContent = 'Novo cadastro.';
+      }
+    });
+
+    // Quem sai dos slots 1–3 (ou muda de número) por causa das escolhas
+    const moved = order
+      .map((id, k) => ({ id, k }))
+      .filter(({ id, k }) => id && k >= SETUP_COUNT && presets[k]?.id !== id)
+      .map(({ id, k }) => `${presets.find((p) => p.id === id)?.name} → #${k + 1}`);
+    els.setupMoves.textContent = moved.length ? `Ao salvar, vão para outra posição: ${moved.join(' · ')}` : '';
+  }
+
   function setupCardNode(i) {
-    const preset = presets[i];
+    const def = SETUP_SLOTS[i];
     const card = document.createElement('div');
     card.className = 'setup-card';
     card.innerHTML = `
-      <div class="setup-head"><div class="slot">#${i + 1}</div><div class="what"></div></div>
-      <div class="field"><label>Nome</label><input class="input" data-k="name" maxlength="220"></div>
-      <div class="field"><label>Função / Cargo</label><input class="input" data-k="role" maxlength="120"></div>
+      <div class="setup-head"><div class="slot">#${i + 1}</div><div class="setup-role"></div></div>
+      <div class="what"></div>
+      <div class="field"><label>Slot usado</label><select class="input" data-k="source" title="Escolha alguém já cadastrado para ficar nesta posição"></select></div>
+      <div class="field"><label class="name-label"></label><input class="input" data-k="name" maxlength="220"></div>
+      <div class="field"><label>Função exibida</label><input class="input" data-k="role" maxlength="120"></div>
       <div class="setup-media">
         <div class="drop" tabindex="0" role="button" aria-label="Foto do slot ${i + 1}">
           <div class="hint">Foto<br>clique / <span class="kbd">Ctrl+V</span></div>
@@ -892,25 +972,38 @@
         </div>
         <div class="note"></div>
       </div>`;
-    const what = card.querySelector('.what');
-    what.textContent = preset
-      ? `${TEMPLATE_LABEL[preset.template] || preset.template}${preset.autoHide ? ` · ⏱ ${preset.autoHide}s` : ''}`
-      : 'vazio — será criado';
-    card.querySelector('.note').textContent = preset ? `Atual: ${preset.name}` : 'Usa o estilo do último slot.';
     const c = {
       card,
+      select: card.querySelector('[data-k="source"]'),
       name: card.querySelector('[data-k="name"]'),
       role: card.querySelector('[data-k="role"]'),
       drop: card.querySelector('.drop'),
+      what: card.querySelector('.what'),
+      note: card.querySelector('.note'),
       photo: '',
+      sourceId: null,
     };
-    c.name.value = preset?.name ?? '';
-    c.role.value = preset?.role ?? '';
-    c.name.placeholder = preset ? '' : 'Deixe vazio para não criar';
+    card.querySelector('.setup-role').textContent = def.role;
+    card.querySelector('.name-label').textContent = def.nameLabel;
+    c.role.placeholder = def.role;
 
     card.addEventListener('focusin', () => setupActivate(i));
     card.addEventListener('pointerdown', () => setupActivate(i));
     c.name.addEventListener('input', () => c.name.classList.remove('invalid'));
+    c.select.addEventListener('change', () => {
+      const id = c.select.value || null;
+      const other = id ? setupCards.findIndex((o, k) => k !== i && o.sourceId === id) : -1;
+      if (other !== -1) {
+        // Já está em outro cartão: os dois cartões trocam de conteúdo.
+        const mine = setupSnapshot(c);
+        setupRestore(i, setupSnapshot(setupCards[other]));
+        setupRestore(other, mine);
+      } else {
+        setupLoad(i, id);
+      }
+      setupRefresh();
+      if (!id) c.name.focus();
+    });
     const pick = () => { setupTarget = i; els.setupFile.click(); };
     c.drop.addEventListener('click', (e) => { if (!e.target.closest('.clear')) pick(); });
     c.drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
@@ -935,7 +1028,8 @@
     cancelSwap();
     setupCards = Array.from({ length: SETUP_COUNT }, (_, i) => setupCardNode(i));
     els.setupGrid.replaceChildren(...setupCards.map((c) => c.card));
-    setupCards.forEach((c, i) => setupSetPhoto(i, presets[i]?.photo ?? ''));
+    setupCards.forEach((c, i) => setupLoad(i, presets[i]?.id ?? null));
+    setupRefresh();
     setupActivate(0);
     els.setupModal.classList.add('open');
     els.setupModal.setAttribute('aria-hidden', 'false');
@@ -951,8 +1045,10 @@
     if (setupBusy) return;
     const slots = setupCards.map((c, i) => {
       const name = c.name.value.trim();
-      if (!name && !presets[i]) return null;   // slot inexistente deixado em branco: ignora
-      return { name, role: c.role.value.trim(), photo: c.photo };
+      const data = { name, role: c.role.value.trim() || SETUP_SLOTS[i].role, photo: c.photo };
+      if (c.sourceId) return { id: c.sourceId, ...data };
+      if (!name && i >= presets.length) return null;   // slot inexistente deixado em branco: ignora
+      return { create: true, ...data };
     });
     const missing = slots.findIndex((s) => s && !s.name);
     if (missing !== -1) {
@@ -1340,6 +1436,11 @@
         presets = list;
         if (swapId && !presets.some((p) => p.id === swapId)) cancelSwap();
         renderPresets();
+        if (isSetupOpen()) {
+          // Preset escolhido foi excluído em outro lugar: o cartão vira "novo cadastro" com o que já foi digitado.
+          setupCards.forEach((c) => { if (c.sourceId && !presets.some((p) => p.id === c.sourceId)) c.sourceId = null; });
+          setupRefresh();
+        }
         // Se o preset em edição foi excluído em outro lugar, fecha o modal.
         if (editingId && !presets.some((p) => p.id === editingId)) {
           closeModal();

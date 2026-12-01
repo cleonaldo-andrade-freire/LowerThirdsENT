@@ -397,6 +397,20 @@ function mergeIntoSlot(slot, input) {
   return preset;
 }
 
+/** Cadastra um preset novo no slot N (existente) com o estilo dele; o antigo vai para o fim da lista. */
+function createAtSlot(slot, input) {
+  const old = presets[slot - 1];
+  const fields = Object.fromEntries(ENTRY_FIELDS.filter((k) => input[k] !== undefined).map((k) => [k, input[k]]));
+  const preset = toPreset({
+    template: old.template, autoHide: old.autoHide, x: old.x, y: old.y, scale: old.scale,
+    ...fields, id: undefined,
+  });
+  if (!preset.name) throw new HttpError(400, `Slot ${slot}: o campo "name" é obrigatório.`);
+  presets[slot - 1] = preset;
+  presets.push(old);
+  return preset;
+}
+
 // Troca a posição de dois slots: ?a=1&b=3 ou { "a": 1, "b": 3 }
 app.post('/api/slots/swap', route(async (req, res) => {
   const input = readInput(req);
@@ -410,8 +424,14 @@ app.post('/api/slots/swap', route(async (req, res) => {
   res.json({ ok: true, a, b, presets });
 }));
 
+// Função padrão dos 3 primeiros slots (usada quando "role" não é enviado em /api/slots/setup).
+const SETUP_ROLES = Object.freeze(['Ministro de Louvor', 'Orador', 'Mensagem']);
+
 // Configura vários slots de uma vez: { "slots": [ {name, role, photo...}, {...}, {...} ] }
 // O item i vai para o slot i+1; itens null/sem campos são ignorados. Só os campos enviados mudam.
+// Em cada item, opcionalmente:
+//   "id": "<id de um preset já cadastrado>" → ele passa a ocupar o slot (troca de lugar com o atual);
+//   "create": true → cadastra um preset novo no slot; o que estava lá vai para o fim da lista.
 app.post('/api/slots/setup', route(async (req, res) => {
   const list = Array.isArray(req.body) ? req.body : req.body?.slots;
   if (!Array.isArray(list) || !list.length) throw new HttpError(400, 'Envie { "slots": [ {...}, {...}, {...} ] }.');
@@ -421,10 +441,23 @@ app.post('/api/slots/setup', route(async (req, res) => {
   const updated = [];
   try {
     list.forEach((item, i) => {
-      if (!isPlainObject(item) || !hasEntryFields(item)) return;
+      if (!isPlainObject(item) || (!hasEntryFields(item) && !item.id)) return;
       const slot = i + 1;
       if (slot > presets.length + 1) throw new HttpError(400, `Slot ${slot}: preencha os slots anteriores primeiro.`);
-      updated.push({ slot, preset: mergeIntoSlot(slot, item) });
+      // Função padrão só para quem é digitado agora (um preset escolhido por "id" mantém a dele).
+      const role = item.role === undefined && item.id === undefined && SETUP_ROLES[i] ? { role: SETUP_ROLES[i] } : {};
+      const input = { ...item, ...role };
+
+      if (item.id !== undefined) {
+        const j = presets.findIndex((p) => p.id === item.id);
+        if (j === -1) throw new HttpError(404, `Slot ${slot}: preset escolhido não existe mais.`);
+        if (slot > presets.length) throw new HttpError(400, `Slot ${slot} ainda não existe.`);
+        if (j !== i) [presets[i], presets[j]] = [presets[j], presets[i]];
+      } else if ((item.create === true || item.create === 'true') && slot <= presets.length) {
+        updated.push({ slot, preset: createAtSlot(slot, input) });
+        return;
+      }
+      updated.push({ slot, preset: mergeIntoSlot(slot, input) });
     });
   } catch (err) {
     presets = backup;   // tudo ou nada
