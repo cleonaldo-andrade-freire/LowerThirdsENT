@@ -36,6 +36,9 @@ Teste no navegador com fundo xadrez: `http://localhost:3000/overlay.html?preview
 | Novo preset | `POST /api/presets/add` + JSON |
 | Editar preset | `PUT /api/presets/:id` + JSON |
 | Excluir preset | `DELETE /api/presets/:id` |
+| Permutar dois slots | `POST /api/slots/swap?a=1&b=3` (ou JSON `{"a":1,"b":3}`) |
+| Alterar um slot (só os campos enviados) | `POST /api/slots/2?name=...&role=...` · `N = total+1` cria um slot novo |
+| Configurar vários slots de uma vez | `POST /api/slots/setup` + `{"slots":[{"name":"...","role":"..."},{...},{...}]}` (item 1 → slot 1; `null` ignora) |
 | Upload de foto | `POST /api/upload` + `{"image":"data:image/png;base64,..."}` |
 | Estado atual | `GET /api/state` |
 
@@ -52,4 +55,8 @@ Lista de presets com **TAKE · Editar · Excluir** por slot, botão **+** para c
 
 **Estúdio (tamanho real):** no modal de editar/criar, clique em **⛶ Tamanho real** para ver a tela 1920×1080 em 100% (ou 75%, 50%, 33%, ajustar), com fundo de simulação (xadrez, preto, cinza, verde, imagem/print do culto ou câmera ao vivo), guias de área segura de TV e ímã (encaixe nas áreas seguras e grade de 10 px). Para usar em 100%, abra o Dock numa janela grande do navegador: `http://localhost:3000/dock.html`.
 
-Atalhos: `Alt+1..9` dispara o slot · `Ctrl+Shift+H` HIDE · `Alt+N` novo preset · `Ctrl+V` cola foto (abre "Novo preset" se o modal estiver fechado) · no modal: `Enter` salva, `Ctrl+Enter` salva e põe no ar, `Esc` fecha · arraste a linha para reordenar slots.
+**Permutar slots:** clique no número **#N** de um slot e depois no número de outro — os dois trocam de lugar (`Esc` cancela).
+
+**⚙ Slots 1–3:** preenche nome, função e foto dos três primeiros slots numa tela só (ex.: louvor, pregador, mensagem do culto). Modelo, posição, tamanho e auto-hide de cada slot são mantidos; um slot que ainda não existe é criado com o estilo do último.
+
+Atalhos: `Alt+C` abre "Slots 1–3" · `Alt+1..9` dispara o slot · `Ctrl+Shift+H` HIDE · `Alt+N` novo preset · `Ctrl+V` cola foto (abre "Novo preset" se o modal estiver fechado) · no modal: `Enter` salva, `Ctrl+Enter` salva e põe no ar, `Esc` fecha · arraste a linha para reordenar slots.

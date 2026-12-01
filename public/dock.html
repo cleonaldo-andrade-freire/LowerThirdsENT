@@ -205,6 +205,33 @@
   }
   .btn-del.confirm { background: var(--red); color: #fff; width: auto; padding: 0 7px; }
 
+  /* ---------- Permutar slots ---------- */
+  .preset.swap-src { border-color: #d9a21b; background: #2c2717; }
+  .preset.swap-src .slot { background: #d9a21b; color: #1a1400; }
+  body.swapping .preset:not(.swap-src) .slot { outline: 1px dashed #d9a21b; outline-offset: 1px; cursor: pointer; }
+  .swap-bar {
+    display: none; align-items: center; gap: 6px; margin: 6px 0 0; padding: 5px 8px;
+    border: 1px solid #6b5418; border-radius: var(--radius); background: #2c2717; color: #f0d58a; font-size: 11.5px;
+  }
+  body.swapping .swap-bar { display: flex; }
+  .swap-bar span { flex: 1; min-width: 0; }
+  .swap-bar .btn { height: 22px; font-size: 10.5px; }
+  .section-title .btn { height: 22px; padding: 0 8px; font-size: 10px; text-transform: none; letter-spacing: .02em; }
+  .section-title .right { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* ---------- Configurar slots 1–3 ---------- */
+  .setup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+  .setup-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); padding: 8px; }
+  .setup-card.focus { border-color: var(--focus); }
+  .setup-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .setup-head .slot { cursor: default; }
+  .setup-head .what { flex: 1; min-width: 0; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .setup-card .input { background: var(--panel); }
+  .setup-media { display: flex; gap: 8px; align-items: center; }
+  .setup-media .drop { width: 64px; height: 64px; font-size: 9.5px; }
+  .setup-media .drop .hint svg { display: none; }
+  .setup-media .note { flex: 1; font-size: 10.5px; color: var(--muted); }
+
   /* ---------- Botão flutuante ---------- */
   .fab {
     position: fixed; right: 12px; bottom: 12px; z-index: 5;
@@ -312,9 +339,37 @@
   <!-- Presets -->
   <div class="section-title">
     <span>Presets / Slots</span>
-    <span id="count">0</span>
+    <span class="right">
+      <button type="button" id="btnSetup" class="btn btn-ghost" title="Preencher nome, função e foto dos slots 1, 2 e 3 de uma vez (Alt+C)">⚙ Slots 1–3</button>
+      <span id="count">0</span>
+    </span>
+  </div>
+  <div class="swap-bar">
+    <span id="swapInfo"></span>
+    <button type="button" id="swapCancel" class="btn btn-ghost">Cancelar (Esc)</button>
   </div>
   <div id="list" class="list"></div>
+
+  <!-- Modal configurar slots 1–3 -->
+  <div id="setupModal" class="modal" aria-hidden="true">
+    <form id="setupForm" class="sheet" role="dialog" aria-modal="true" aria-labelledby="setupTitle" autocomplete="off" novalidate>
+      <div class="sheet-head">
+        <h2 id="setupTitle">Configurar slots 1–3</h2>
+        <button type="button" class="x" data-close aria-label="Fechar">×</button>
+      </div>
+      <div class="sheet-body">
+        <div id="setupGrid" class="setup-grid"></div>
+        <div class="hint-line">Modelo, posição, tamanho e auto-hide de cada slot são mantidos (edite pelo ✎ da lista). Slot vazio e sem nome é ignorado.
+          Foto: clique, arraste ou <span class="kbd">Ctrl+V</span> no cartão selecionado · <span class="kbd">Enter</span> salva · <span class="kbd">Esc</span> fecha</div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+        <span class="spacer"></span>
+        <button type="submit" id="setupSave" class="btn btn-blue">Salvar slots</button>
+      </div>
+    </form>
+  </div>
+  <input id="setupFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
 
   <button type="button" id="fab" class="fab" title="Novo preset (Alt+N)" aria-label="Novo preset">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -493,6 +548,9 @@
     drop: $('drop'), file: $('file'), clearPhoto: $('clearPhoto'),
     save: $('btnSave'), saveTake: $('btnSaveTake'),
     toast: $('toast'),
+    btnSetup: $('btnSetup'), swapInfo: $('swapInfo'), swapCancel: $('swapCancel'),
+    setupModal: $('setupModal'), setupForm: $('setupForm'), setupGrid: $('setupGrid'),
+    setupSave: $('setupSave'), setupFile: $('setupFile'),
   };
 
   let presets = [];
@@ -667,17 +725,22 @@
     return webp.startsWith('data:image/webp') ? webp : canvas.toDataURL('image/png');
   }
 
-  async function handleImage(file) {
+  /** Valida, reduz e envia a imagem; devolve o caminho /uploads/... */
+  async function uploadImage(file, dropEl) {
     if (!file || !file.type.startsWith('image/')) throw new Error('O arquivo não é uma imagem.');
     if (file.size > MAX_FILE_BYTES) throw new Error('Imagem muito grande (máx. 15 MB).');
-    els.drop.classList.add('busy');
+    dropEl.classList.add('busy');
     try {
       const dataUrl = await prepareImage(file);
       const { path } = await api('/api/upload', { body: { image: dataUrl } });
-      setPhoto(path);
+      return path;
     } finally {
-      els.drop.classList.remove('busy');
+      dropEl.classList.remove('busy');
     }
+  }
+
+  async function handleImage(file) {
+    setPhoto(await uploadImage(file, els.drop));
   }
 
   els.drop.addEventListener('click', (e) => { if (e.target !== els.clearPhoto) els.file.click(); });
@@ -710,6 +773,7 @@
     if (!item) return;
     e.preventDefault();
     const file = item.getAsFile();
+    if (isSetupOpen()) { await setupPhotoFromFile(setupActive, file); return; }
     if (!isModalOpen()) openModal();
     await handleImage(file);
   }));
@@ -734,6 +798,10 @@
   els.hide.addEventListener('click', doHide);
 
   document.addEventListener('keydown', (e) => {
+    if (isSetupOpen()) {
+      if (e.key === 'Escape') { e.preventDefault(); closeSetup(); }
+      return;
+    }
     if (isModalOpen()) {
       if (e.key === 'Escape') { e.preventDefault(); if (isStudio()) setStudio(false); else closeModal(); }
       else if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); run(submit)({ takeAfter: true }); }
@@ -742,7 +810,181 @@
     if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'h') { e.preventDefault(); doHide(); }
     else if (e.altKey && /^[1-9]$/.test(e.key)) { e.preventDefault(); doSlot(Number(e.key)); }
     else if (e.altKey && e.key.toLowerCase() === 'n') { e.preventDefault(); openModal(); }
+    else if (e.altKey && e.key.toLowerCase() === 'c') { e.preventDefault(); openSetup(); }
+    else if (e.key === 'Escape' && swapId) { e.preventDefault(); cancelSwap(); }
   });
+
+  /* ================= Permutar slots (clique no #N de um e depois no de outro) ================= */
+  let swapId = null;
+
+  function cancelSwap() {
+    swapId = null;
+    document.body.classList.remove('swapping');
+    els.list.querySelectorAll('.preset.swap-src').forEach((n) => n.classList.remove('swap-src'));
+  }
+
+  function onBadgeClick(index) {
+    const preset = presets[index];
+    if (!preset) return;
+    if (!swapId) {
+      if (presets.length < 2) { toast('É preciso ter ao menos 2 slots para permutar.', true); return; }
+      swapId = preset.id;
+      document.body.classList.add('swapping');
+      els.swapInfo.textContent = `Slot #${index + 1} (${preset.name}) selecionado — clique no número de outro slot para permutar.`;
+      els.list.children[index]?.classList.add('swap-src');
+      return;
+    }
+    const from = presets.findIndex((p) => p.id === swapId);
+    cancelSwap();
+    if (from === -1 || from === index) return;
+    doSwap(from + 1, index + 1);
+  }
+
+  const doSwap = run(async (a, b) => {
+    const next = presets.slice();
+    [next[a - 1], next[b - 1]] = [next[b - 1], next[a - 1]];
+    presets = next;            // otimista; o servidor confirma via WebSocket
+    renderPresets();
+    await api('/api/slots/swap', { body: { a, b } });
+    toast(`Slots #${a} ⇄ #${b} permutados.`);
+  });
+
+  els.swapCancel.addEventListener('click', cancelSwap);
+
+  /* ================= Configurar slots 1–3 ================= */
+  const SETUP_COUNT = 3;
+  let setupCards = [];      // [{ card, name, role, drop, photo }]
+  let setupActive = 0;
+  let setupTarget = 0;      // cartão que pediu o seletor de arquivo
+  let setupBusy = false;
+  const isSetupOpen = () => els.setupModal.classList.contains('open');
+
+  function setupSetPhoto(i, src) {
+    const c = setupCards[i];
+    if (!c) return;
+    c.photo = src || '';
+    c.drop.style.backgroundImage = c.photo ? cssUrl(c.photo) : '';
+    c.drop.classList.toggle('has-photo', !!c.photo);
+  }
+
+  async function setupPhotoFromFile(i, file) {
+    const c = setupCards[i];
+    if (c) setupSetPhoto(i, await uploadImage(file, c.drop));
+  }
+
+  function setupActivate(i) {
+    setupActive = i;
+    setupCards.forEach((c, k) => c.card.classList.toggle('focus', k === i));
+  }
+
+  function setupCardNode(i) {
+    const preset = presets[i];
+    const card = document.createElement('div');
+    card.className = 'setup-card';
+    card.innerHTML = `
+      <div class="setup-head"><div class="slot">#${i + 1}</div><div class="what"></div></div>
+      <div class="field"><label>Nome</label><input class="input" data-k="name" maxlength="220"></div>
+      <div class="field"><label>Função / Cargo</label><input class="input" data-k="role" maxlength="120"></div>
+      <div class="setup-media">
+        <div class="drop" tabindex="0" role="button" aria-label="Foto do slot ${i + 1}">
+          <div class="hint">Foto<br>clique / <span class="kbd">Ctrl+V</span></div>
+          <button type="button" class="clear" title="Remover foto">×</button>
+        </div>
+        <div class="note"></div>
+      </div>`;
+    const what = card.querySelector('.what');
+    what.textContent = preset
+      ? `${TEMPLATE_LABEL[preset.template] || preset.template}${preset.autoHide ? ` · ⏱ ${preset.autoHide}s` : ''}`
+      : 'vazio — será criado';
+    card.querySelector('.note').textContent = preset ? `Atual: ${preset.name}` : 'Usa o estilo do último slot.';
+    const c = {
+      card,
+      name: card.querySelector('[data-k="name"]'),
+      role: card.querySelector('[data-k="role"]'),
+      drop: card.querySelector('.drop'),
+      photo: '',
+    };
+    c.name.value = preset?.name ?? '';
+    c.role.value = preset?.role ?? '';
+    c.name.placeholder = preset ? '' : 'Deixe vazio para não criar';
+
+    card.addEventListener('focusin', () => setupActivate(i));
+    card.addEventListener('pointerdown', () => setupActivate(i));
+    c.name.addEventListener('input', () => c.name.classList.remove('invalid'));
+    const pick = () => { setupTarget = i; els.setupFile.click(); };
+    c.drop.addEventListener('click', (e) => { if (!e.target.closest('.clear')) pick(); });
+    c.drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    card.querySelector('.clear').addEventListener('click', (e) => { e.stopPropagation(); setupSetPhoto(i, ''); });
+    c.drop.addEventListener('dragover', (e) => { e.preventDefault(); c.drop.classList.add('over'); });
+    c.drop.addEventListener('dragleave', () => c.drop.classList.remove('over'));
+    c.drop.addEventListener('drop', run(async (e) => {
+      e.preventDefault();
+      c.drop.classList.remove('over');
+      setupActivate(i);
+      const file = [...(e.dataTransfer.files || [])].find((f) => f.type.startsWith('image/'));
+      if (file) return setupPhotoFromFile(i, file);
+      const url = (e.dataTransfer.getData('text/uri-list') || e.dataTransfer.getData('text/plain') || '').split('\n')[0].trim();
+      if (/^https?:\/\//i.test(url)) { setupSetPhoto(i, url); return; }
+      throw new Error('Solte um arquivo de imagem.');
+    }));
+    return c;
+  }
+
+  function openSetup() {
+    if (isModalOpen()) return;
+    cancelSwap();
+    setupCards = Array.from({ length: SETUP_COUNT }, (_, i) => setupCardNode(i));
+    els.setupGrid.replaceChildren(...setupCards.map((c) => c.card));
+    setupCards.forEach((c, i) => setupSetPhoto(i, presets[i]?.photo ?? ''));
+    setupActivate(0);
+    els.setupModal.classList.add('open');
+    els.setupModal.setAttribute('aria-hidden', 'false');
+    setTimeout(() => setupCards[0]?.name.focus(), 30);
+  }
+
+  function closeSetup() {
+    els.setupModal.classList.remove('open');
+    els.setupModal.setAttribute('aria-hidden', 'true');
+  }
+
+  async function saveSetup() {
+    if (setupBusy) return;
+    const slots = setupCards.map((c, i) => {
+      const name = c.name.value.trim();
+      if (!name && !presets[i]) return null;   // slot inexistente deixado em branco: ignora
+      return { name, role: c.role.value.trim(), photo: c.photo };
+    });
+    const missing = slots.findIndex((s) => s && !s.name);
+    if (missing !== -1) {
+      setupCards[missing].name.classList.add('invalid');
+      setupCards[missing].name.focus();
+      throw new Error(`Informe o nome do slot #${missing + 1}.`);
+    }
+    const gap = slots.findIndex((s, i) => s && i > presets.length && !slots.slice(presets.length, i).every(Boolean));
+    if (gap !== -1) throw new Error(`Preencha o slot #${gap} antes do #${gap + 1}.`);
+
+    setupBusy = true;
+    els.setupSave.disabled = true;
+    try {
+      const { updated } = await api('/api/slots/setup', { body: { slots } });
+      closeSetup();
+      toast(updated.length ? `Slots ${updated.map((u) => `#${u.slot}`).join(', ')} salvos.` : 'Nada para salvar.');
+    } finally {
+      setupBusy = false;
+      els.setupSave.disabled = false;
+    }
+  }
+
+  els.btnSetup.addEventListener('click', openSetup);
+  els.setupForm.addEventListener('submit', (e) => { e.preventDefault(); run(saveSetup)(); });
+  els.setupModal.addEventListener('click', (e) => {
+    if (e.target === els.setupModal || e.target.closest('[data-close]')) closeSetup();
+  });
+  els.setupFile.addEventListener('change', run(async () => {
+    const [file] = els.setupFile.files;
+    els.setupFile.value = '';
+    if (file) await setupPhotoFromFile(setupTarget, file);
+  }));
 
   /* ================= Lista de presets ================= */
   function iconButton(className, html, title) {
@@ -765,14 +1007,15 @@
     const badge = document.createElement('div');
     badge.className = 'slot';
     badge.textContent = `#${slot}`;
-    badge.title = `Arraste para mudar a ordem · Macro Deck: POST /api/take/slot/${slot}`;
+    badge.title = `Clique para permutar com outro slot · arraste para mudar a ordem · Macro Deck: POST /api/take/slot/${slot}`;
+    if (swapId === preset.id) row.classList.add('swap-src');
 
     const grip = document.createElement('div');
     grip.className = 'grip';
     grip.title = 'Arraste para mudar a ordem';
     grip.innerHTML = GRIP_ICON;
     grip.addEventListener('pointerdown', (e) => startReorder(e, row));
-    badge.addEventListener('pointerdown', (e) => startReorder(e, row));
+    badge.addEventListener('pointerdown', (e) => startReorder(e, row, true));
 
     const mini = document.createElement('div');
     mini.className = 'mini';
@@ -819,10 +1062,10 @@
   let reorder = null;
   let pendingPresets = null;   // atualização recebida durante o arraste
 
-  function startReorder(e, row) {
+  function startReorder(e, row, fromBadge = false) {
     if (e.button !== 0 || reorder) return;
     e.preventDefault();
-    reorder = { row, startY: e.clientY, moved: false };
+    reorder = { row, startY: e.clientY, moved: false, fromBadge };
     // Escuta na janela: mover a linha no DOM cancelaria um "pointer capture" na própria linha.
     window.addEventListener('pointermove', moveReorder);
     window.addEventListener('pointerup', endReorder);
@@ -854,7 +1097,7 @@
 
   function endReorder() {
     if (!reorder) return;
-    const { row, moved } = reorder;
+    const { row, moved, fromBadge } = reorder;
     reorder = null;
     window.removeEventListener('pointermove', moveReorder);
     window.removeEventListener('pointerup', endReorder);
@@ -868,7 +1111,11 @@
       renderPresets();
       return;
     }
-    if (!moved) return;
+    if (!moved) {
+      if (fromBadge) onBadgeClick(Number(row.dataset.index));   // clique simples no #N = permutar
+      return;
+    }
+    cancelSwap();
     const next = [...els.list.querySelectorAll('.preset')].map((n) => presets[Number(n.dataset.index)]);
     const changed = next.some((p, i) => p !== presets[i]);
     if (changed) saveOrder(next);
@@ -1091,6 +1338,7 @@
         const list = Array.isArray(msg.presets) ? msg.presets : [];
         if (reorder) { pendingPresets = list; return; }   // não redesenha no meio do arraste
         presets = list;
+        if (swapId && !presets.some((p) => p.id === swapId)) cancelSwap();
         renderPresets();
         // Se o preset em edição foi excluído em outro lugar, fecha o modal.
         if (editingId && !presets.some((p) => p.id === editingId)) {

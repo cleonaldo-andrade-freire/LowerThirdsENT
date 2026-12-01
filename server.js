@@ -367,6 +367,87 @@ app.delete('/api/presets/:id', route(async (req, res) => {
   res.json({ ok: true, removed });
 }));
 
+/* --- Slots (por número) --- */
+function parseSlot(value, { allowNext = false } = {}) {
+  const slot = Number.parseInt(value, 10);
+  const max = presets.length + (allowNext ? 1 : 0);
+  if (!Number.isInteger(slot) || slot < 1 || slot > max) {
+    throw new HttpError(404, `Slot ${value} não existe (há ${presets.length} preset(s)).`);
+  }
+  return slot;
+}
+
+/** Mescla os campos enviados no slot N (1-based). N = total+1 cria um slot novo com o estilo do último. */
+function mergeIntoSlot(slot, input) {
+  const fields = Object.fromEntries(ENTRY_FIELDS.filter((k) => input[k] !== undefined).map((k) => [k, input[k]]));
+  const current = presets[slot - 1];
+  if (current) {
+    const preset = { ...toPreset({ ...current, ...fields }), id: current.id };
+    if (!preset.name) throw new HttpError(400, `Slot ${slot}: o campo "name" é obrigatório.`);
+    presets[slot - 1] = preset;
+    return preset;
+  }
+  const style = presets.at(-1) || {};
+  const preset = toPreset({
+    template: style.template, autoHide: style.autoHide, x: style.x, y: style.y, scale: style.scale,
+    ...fields, id: undefined,
+  });
+  if (!preset.name) throw new HttpError(400, `Slot ${slot}: o campo "name" é obrigatório.`);
+  presets.push(preset);
+  return preset;
+}
+
+// Troca a posição de dois slots: ?a=1&b=3 ou { "a": 1, "b": 3 }
+app.post('/api/slots/swap', route(async (req, res) => {
+  const input = readInput(req);
+  const a = parseSlot(input.a);
+  const b = parseSlot(input.b);
+  if (a !== b) {
+    [presets[a - 1], presets[b - 1]] = [presets[b - 1], presets[a - 1]];
+    await savePresets();
+    broadcastPresets();
+  }
+  res.json({ ok: true, a, b, presets });
+}));
+
+// Configura vários slots de uma vez: { "slots": [ {name, role, photo...}, {...}, {...} ] }
+// O item i vai para o slot i+1; itens null/sem campos são ignorados. Só os campos enviados mudam.
+app.post('/api/slots/setup', route(async (req, res) => {
+  const list = Array.isArray(req.body) ? req.body : req.body?.slots;
+  if (!Array.isArray(list) || !list.length) throw new HttpError(400, 'Envie { "slots": [ {...}, {...}, {...} ] }.');
+  if (list.length > 50) throw new HttpError(400, 'Máximo de 50 slots por chamada.');
+
+  const backup = presets.slice();
+  const updated = [];
+  try {
+    list.forEach((item, i) => {
+      if (!isPlainObject(item) || !hasEntryFields(item)) return;
+      const slot = i + 1;
+      if (slot > presets.length + 1) throw new HttpError(400, `Slot ${slot}: preencha os slots anteriores primeiro.`);
+      updated.push({ slot, preset: mergeIntoSlot(slot, item) });
+    });
+  } catch (err) {
+    presets = backup;   // tudo ou nada
+    throw err;
+  }
+  if (updated.length) {
+    await savePresets();
+    broadcastPresets();
+  }
+  res.json({ ok: true, updated, presets });
+}));
+
+// Altera só os campos enviados do slot N: POST /api/slots/2?name=...&role=...
+app.post('/api/slots/:slot', route(async (req, res) => {
+  const slot = parseSlot(req.params.slot, { allowNext: true });
+  const input = readInput(req);
+  if (!hasEntryFields(input)) throw new HttpError(400, 'Envie ao menos um campo (name, role, photo, template...).');
+  const preset = mergeIntoSlot(slot, input);
+  await savePresets();
+  broadcastPresets();
+  res.json({ ok: true, slot, preset });
+}));
+
 /* --- Upload --- */
 app.post('/api/upload', route(async (req, res) => {
   const input = isPlainObject(req.body) ? req.body : {};
