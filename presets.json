@@ -1,35 +1,35 @@
 [
   {
     "id": "preset-mariana-souza",
-    "name": "Mariana Souza",
-    "role": "Apresentadora",
-    "photo": "",
-    "template": "news",
-    "autoHide": 0,
+    "name": "Jardel Salles",
+    "role": "Ministro de Louvor",
+    "photo": "/uploads/photo_1796088270944.webp",
+    "template": "spotlight",
+    "autoHide": 6,
     "x": 110,
     "y": 70,
     "scale": 1
   },
   {
     "id": "32fc09e1-beb2-475b-b04d-22374feb0622",
-    "name": "Cleonaldo Andrade Freire",
-    "role": "Mídia ENT",
+    "name": "Valdson Silva",
+    "role": "Orador",
     "photo": "/uploads/photo_1795283494391.webp",
     "template": "spotlight",
-    "autoHide": 3,
+    "autoHide": 6,
     "x": 110,
     "y": 70,
     "scale": 0.9
   },
   {
     "id": "preset-carlos-andrade",
-    "name": "Carlos Andrade",
-    "role": "Diretor de Tecnologia",
-    "photo": "/uploads/photo_1795352694303.webp",
+    "name": "O preço da cruz",
+    "role": "Mensagem",
+    "photo": "/uploads/photo_1796088451749.webp",
     "template": "modern",
     "autoHide": 4,
-    "x": 26,
-    "y": 195,
-    "scale": 1.12
+    "x": 110,
+    "y": 70,
+    "scale": 0.85
   }
 ]
