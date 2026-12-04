@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2030"/><stop offset="1" stop-color="#0b0d13"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="39.0625%" r="48%">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<rect width="512" height="512" fill="url(#glow)"/>
+<ellipse cx="256" cy="328" rx="95.75999999999999" ry="10" fill="#000" opacity=".35"/>
+<g transform="translate(142 86) scale(9.5)"
+      fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect x="2.4" y="2.8" width="19.2" height="13" rx="1.4"/>
+    <path d="M6.4 7.2h11.2M7.8 10.1h8.4M9.4 13h5.2" stroke="#a78bfa"/>
+    <path d="M12 15.8v4.2M12 20 8 22.2M12 20l4 2.2"/>
+  </g>
+<text x="256" y="408" text-anchor="middle" font-family="'Segoe UI', 'Segoe UI Variable Display', Arial, sans-serif" font-size="72" font-weight="800"
+      letter-spacing="1" fill="#fff">PROJEÇÃO</text>
+<text x="256" y="460" text-anchor="middle" font-family="'Segoe UI', 'Segoe UI Variable Display', Arial, sans-serif" font-size="32" font-weight="600"
+      letter-spacing="5" fill="#a78bfa">HOLYRICS</text>
+<rect x="3" y="3" width="506" height="506" fill="none" stroke="#a78bfa" stroke-opacity=".55" stroke-width="6"/>
+<rect x="0" y="0" width="512" height="18" fill="#a78bfa"/>
+<rect x="30" y="40" width="120" height="46" rx="10" fill="none" stroke="#a78bfa" stroke-width="4"/>
+<text x="90" y="73" text-anchor="middle" font-family="'Segoe UI', 'Segoe UI Variable Display', Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="2" fill="#a78bfa">TELA</text>
+</svg>

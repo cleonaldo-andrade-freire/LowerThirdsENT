@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2030"/><stop offset="1" stop-color="#0b0d13"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="48.046875%" r="48%">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<rect width="512" height="512" fill="url(#glow)"/>
+<ellipse cx="256" cy="410" rx="126" ry="10" fill="#000" opacity=".35"/>
+<g transform="translate(106 96) scale(12.5)"
+      fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect x="8.6" y="1.8" width="6.8" height="11.4" rx="3.4"/>
+    <path d="M8.6 5.6h2.2M8.6 8.4h2.2M13.2 5.6h2.2M13.2 8.4h2.2" stroke="#fbbf24"/>
+    <path d="M5.4 10.6a6.6 6.6 0 0 0 13.2 0"/>
+    <path d="M12 17.2v3.4M8.4 21.6h7.2"/>
+  </g>
+<circle cx="440" cy="72" r="44" fill="#fbbf24"/>
+<text x="440" y="90" text-anchor="middle" font-family="'Segoe UI', 'Segoe UI Variable Display', Arial, sans-serif" font-size="52" font-weight="800" fill="#0b0d13">1</text>
+<rect x="3" y="3" width="506" height="506" fill="none" stroke="#fbbf24" stroke-opacity=".55" stroke-width="6"/>
+<rect x="0" y="0" width="512" height="18" fill="#fbbf24"/>
+<rect x="30" y="40" width="78" height="46" rx="10" fill="none" stroke="#fbbf24" stroke-width="4"/>
+<text x="69" y="73" text-anchor="middle" font-family="'Segoe UI', 'Segoe UI Variable Display', Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="2" fill="#fbbf24">LT</text>
+</svg>

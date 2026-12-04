@@ -56,6 +56,19 @@ Modelos: `modern`, `clean`, `elegant`, `minimal`, `news`, `breaking`, `podcast`,
 
 Posição e tamanho (opcionais em `/api/take` e nos presets): `x` e `y` em pixels da tela 1920×1080, medidos do canto inferior esquerdo da tela até o canto inferior esquerdo do card (padrão `x=110`, `y=120`), e `scale` de `0.3` a `3` (padrão `1`). No Dock, ajuste arrastando o card na pré-visualização do modal.
 
+### Ícones dos botões do Macro Deck
+
+PNG 512×512 em `macro-deck/icones/png/` (13 botões: 6 câmeras + projeção Holyrics + 6 lower thirds), em três variantes:
+
+- `com-texto` — ícone com o nome (deixe o rótulo do botão vazio no Macro Deck);
+- `sem-texto` — só o ícone, maior (use o rótulo do próprio Macro Deck);
+- `ao-vivo` — moldura vermelha "AO VIVO" / "NO AR", para o estado ativo do botão (ex.: cena atual no OBS).
+
+Cada função tem a sua cor, para o operador decorar; a etiqueta do canto (`CAM`, `TELA`, `LT`) diz o grupo.
+Geral: Principal azul · Palco turquesa · Gimbal 1 verde · Gimbal 2 amarelo · Gimbal 3 laranja · PTZ rosa · Projeção violeta.
+Lower thirds: Louvor ouro · Orador azul-céu · Mensagem verde · YouTube vermelho · Instagram rosa · Livre violeta.
+Os números nos lower thirds (#1–#6) são os slots do "Configurar culto". Para mudar nomes, cores ou desenhos, edite `macro-deck/gerar-icones.js` e rode `node macro-deck/gerar-icones.js` (usa o Edge instalado para gerar os PNGs).
+
 ## Dock
 
 Lista de presets com **TAKE · Editar · Excluir** por slot, botão **+** para criar, **HIDE** e ON AIR no topo e pré-visualização colapsável.
@@ -64,6 +77,6 @@ Lista de presets com **TAKE · Editar · Excluir** por slot, botão **+** para c
 
 **Permutar slots:** clique no número **#N** de um slot e depois no número de outro — os dois trocam de lugar (`Esc` cancela).
 
-**⚙ Slots 1–5:** configura o culto numa tela só — **#1 Ministro de Louvor**, **#2 Orador**, **#3 Mensagem** (título), **#4 YouTube** (nome do canal + logo, modelo "Inscreva-se") e **#5 Instagram** (@ do perfil + logo, modelo "Instagram"). Basta informar o nome (ou o título) e a foto; a função já vem preenchida. Em **Slot usado** dá para escolher alguém já cadastrado para aquela posição (quem estava lá troca de lugar com ele) ou **➕ Novo cadastro** (o atual continua salvo no fim da lista). Modelo, posição, tamanho e auto-hide de cada slot são mantidos; um slot que ainda não existe é criado com o estilo do último.
+**⚙ Slots 1–6:** configura o culto numa tela só — **#1 Ministro de Louvor**, **#2 Orador**, **#3 Mensagem** (título), **#4 YouTube** (nome do canal + logo, modelo "Inscreva-se"), **#5 Instagram** (@ do perfil + logo, modelo "Instagram") e **#6 Livre** (nome, função opcional e foto, sem padrão fixo). Basta informar o nome (ou o título) e a foto; a função já vem preenchida. Em **Slot usado** dá para escolher alguém já cadastrado para aquela posição (quem estava lá troca de lugar com ele) ou **➕ Novo cadastro** (o atual continua salvo no fim da lista). Modelo, posição, tamanho e auto-hide de cada slot são mantidos; um slot que ainda não existe é criado com o estilo do último.
 
-Atalhos: `Alt+C` abre "Slots 1–5" · `Alt+1..9` dispara o slot · `Ctrl+Shift+H` HIDE · `Alt+N` novo preset · `Ctrl+V` cola foto (abre "Novo preset" se o modal estiver fechado) · no modal: `Enter` salva, `Ctrl+Enter` salva e põe no ar, `Esc` fecha · arraste a linha para reordenar slots.
+Atalhos: `Alt+C` abre "Slots 1–6" · `Alt+1..9` dispara o slot · `Ctrl+Shift+H` HIDE · `Alt+N` novo preset · `Ctrl+V` cola foto (abre "Novo preset" se o modal estiver fechado) · no modal: `Enter` salva, `Ctrl+Enter` salva e põe no ar, `Esc` fecha · arraste a linha para reordenar slots.
