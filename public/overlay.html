@@ -660,6 +660,36 @@
   }
 
   /* ================================================================
+     23) INSTAGRAM — perfil + botão "SEGUIR" com o degradê do Instagram
+     Nome = @perfil · Função = frase de apoio · Foto = logo do perfil
+     ================================================================ */
+  .tpl-instagram .lt-card { padding: 12px 14px 12px 12px; border-radius: 18px; gap: 18px; box-shadow: 0 12px 30px rgba(0,0,0,.28); }
+  .tpl-instagram .lt-bg { border-radius: inherit; background: #fff; }
+  .tpl-instagram .lt-avatar {
+    width: 78px; height: 78px;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #d6249f;
+    background-image: linear-gradient(45deg, #fdc468, #df4996 55%, #4f5bd5);
+  }
+  .tpl-instagram .lt-initials { font-size: 30px; }
+  .tpl-instagram .lt-name { font-size: 30px; font-weight: 800; line-height: 1.15; color: #0f0f0f; }
+  .tpl-instagram .lt-role { margin-top: 2px; font-size: 18px; font-weight: 500; color: #606060; }
+  .tpl-instagram .lt-accent {
+    display: flex; position: relative; z-index: 1;
+    align-items: center; gap: 10px; margin-left: 14px; height: 58px; padding: 0 24px;
+    border-radius: 999px; color: #fff;
+    background: linear-gradient(45deg, #feda75 0%, #fa7e1e 22%, #d62976 50%, #962fbf 75%, #4f5bd5 100%);
+    font-size: 20px; font-weight: 800; letter-spacing: .06em; white-space: nowrap;
+    will-change: transform, opacity;
+  }
+  .tpl-instagram .lt-accent::after { content: "SEGUIR"; }
+  .tpl-instagram .lt-accent i:first-child {
+    display: block; width: 26px; height: 26px;
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2'%3E%3Crect x='3' y='3' width='18' height='18' rx='5.5'/%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Ccircle cx='17.4' cy='6.6' r='.6' fill='%23fff'/%3E%3C/svg%3E");
+  }
+  .tpl-instagram .lt-accent i:not(:first-child) { display: none; }
+  .tpl-instagram.is-in .lt-accent { animation: popIn .55s .5s var(--ease-back) both; }
+
+  /* ================================================================
      22) LOUVOR / MINISTRANTE — tons quentes, serifa e brilho suave
      ================================================================ */
   .tpl-worship .lt-card { padding: 16px 52px 16px 16px; border-radius: 999px 26px 26px 999px; gap: 22px; box-shadow: 0 16px 40px rgba(110, 35, 20, .32); }
@@ -720,7 +750,7 @@
   'use strict';
 
   const TEMPLATES = ['modern', 'clean', 'news', 'cyber', 'podcast', 'sports', 'minimal', 'split', 'elegant', 'soft', 'breaking', 'gradient',
-    'frosted', 'classic', 'outline', 'inline', 'verse', 'ribbon', 'spotlight', 'stack', 'subscribe', 'worship'];
+    'frosted', 'classic', 'outline', 'inline', 'verse', 'ribbon', 'spotlight', 'stack', 'subscribe', 'worship', 'instagram'];
   const GEO_DEFAULT = { x: 110, y: 120, scale: 1 };
   const OUT_FALLBACK_MS = 700;
   const IMG_TIMEOUT_MS = 1200;

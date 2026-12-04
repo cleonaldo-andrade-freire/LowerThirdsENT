@@ -219,8 +219,8 @@
   .section-title .btn { height: 22px; padding: 0 8px; font-size: 10px; text-transform: none; letter-spacing: .02em; }
   .section-title .right { display: inline-flex; align-items: center; gap: 6px; }
 
-  /* ---------- Configurar slots 1–3 ---------- */
-  .setup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+  /* ---------- Configurar slots 1–5 ---------- */
+  .setup-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
   .setup-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); padding: 8px; }
   .setup-card.focus { border-color: var(--focus); }
   .setup-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
@@ -344,7 +344,7 @@
   <div class="section-title">
     <span>Presets / Slots</span>
     <span class="right">
-      <button type="button" id="btnSetup" class="btn btn-ghost" title="Preencher nome, função e foto dos slots 1, 2 e 3 de uma vez (Alt+C)">⚙ Slots 1–3</button>
+      <button type="button" id="btnSetup" class="btn btn-ghost" title="Configurar o culto: louvor, orador, mensagem, YouTube e Instagram (slots 1–5) de uma vez (Alt+C)">⚙ Slots 1–5</button>
       <span id="count">0</span>
     </span>
   </div>
@@ -354,11 +354,11 @@
   </div>
   <div id="list" class="list"></div>
 
-  <!-- Modal configurar slots 1–3 -->
+  <!-- Modal configurar slots 1–5 -->
   <div id="setupModal" class="modal" aria-hidden="true">
     <form id="setupForm" class="sheet" role="dialog" aria-modal="true" aria-labelledby="setupTitle" autocomplete="off" novalidate>
       <div class="sheet-head">
-        <h2 id="setupTitle">Configurar culto — slots 1–3</h2>
+        <h2 id="setupTitle">Configurar culto — slots 1–5</h2>
         <button type="button" class="x" data-close aria-label="Fechar">×</button>
       </div>
       <div class="sheet-body">
@@ -463,6 +463,7 @@
                 </optgroup>
                 <optgroup label="YouTube / Redes">
                   <option value="subscribe">Inscreva-se (nome = canal)</option>
+                  <option value="instagram">Instagram — Seguir (nome = @perfil)</option>
                   <option value="gradient">Gradient Social</option>
                   <option value="podcast">Podcast</option>
                   <option value="stack">Tags Empilhadas</option>
@@ -525,12 +526,13 @@
   'use strict';
 
   const TEMPLATES = ['modern', 'clean', 'news', 'cyber', 'podcast', 'sports', 'minimal', 'split', 'elegant', 'soft', 'breaking', 'gradient',
-    'frosted', 'classic', 'outline', 'inline', 'verse', 'ribbon', 'spotlight', 'stack', 'subscribe', 'worship'];
+    'frosted', 'classic', 'outline', 'inline', 'verse', 'ribbon', 'spotlight', 'stack', 'subscribe', 'worship', 'instagram'];
   const TEMPLATE_LABEL = {
     modern: 'Glass', clean: 'Clean', news: 'News', cyber: 'Cyber', podcast: 'Podcast', sports: 'Sports',
     minimal: 'Minimal', split: 'Split', elegant: 'Elegante', soft: 'Soft', breaking: 'Ao Vivo', gradient: 'Gradient',
     frosted: 'Frosted', classic: 'Clássico', outline: 'Outline', inline: 'Inline', verse: 'Versículo',
     ribbon: 'Ribbon', spotlight: 'Spotlight', stack: 'Tags', subscribe: 'Inscreva-se', worship: 'Louvor',
+    instagram: 'Instagram',
   };
   const GEO_DEFAULT = { x: 110, y: 120, scale: 1 };
   const MAX_IMAGE_SIDE = 640;              // fotos reduzidas antes do upload (performance no OBS)
@@ -857,12 +859,15 @@
 
   els.swapCancel.addEventListener('click', cancelSwap);
 
-  /* ================= Configurar slots 1–3 ================= */
-  // Função fixa de cada um dos 3 primeiros slots (vai no campo "Função / Cargo").
+  /* ================= Configurar slots 1–5 ================= */
+  // Função padrão de cada um dos 5 primeiros slots (vai no campo "Função / Cargo").
+  // "template" = modelo usado quando o slot recebe um cadastro novo (o servidor aplica o mesmo padrão).
   const SETUP_SLOTS = [
-    { role: 'Ministro de Louvor', nameLabel: 'Nome do ministro de louvor' },
-    { role: 'Orador', nameLabel: 'Nome do orador' },
-    { role: 'Mensagem', nameLabel: 'Título da mensagem' },
+    { title: 'Ministro de Louvor', role: 'Ministro de Louvor', nameLabel: 'Nome do ministro de louvor' },
+    { title: 'Orador', role: 'Orador', nameLabel: 'Nome do orador' },
+    { title: 'Mensagem', role: 'Mensagem', nameLabel: 'Título da mensagem' },
+    { title: 'YouTube', role: 'Inscreva-se no canal', nameLabel: 'Nome do canal', template: 'subscribe', photoHint: 'Logo' },
+    { title: 'Instagram', role: 'Siga no Instagram', nameLabel: '@ do perfil', template: 'instagram', photoHint: 'Logo' },
   ];
   const SETUP_COUNT = SETUP_SLOTS.length;
   let setupCards = [];      // [{ card, select, name, role, drop, what, note, photo, sourceId }]
@@ -937,8 +942,11 @@
       c.select.value = c.sourceId ?? '';
 
       const src = c.sourceId ? presets.find((p) => p.id === c.sourceId) : null;
+      const def = SETUP_SLOTS[i];
       const styleFrom = src || presets[i] || presets.at(-1);
-      c.what.textContent = styleFrom ? `${styleLabel(styleFrom)}${src ? '' : ' (estilo do slot)'}` : 'Modelo padrão';
+      c.what.textContent = !src && def.template
+        ? `${TEMPLATE_LABEL[def.template]} (modelo do cadastro novo)`
+        : styleFrom ? `${styleLabel(styleFrom)}${src ? '' : ' (estilo do slot)'}` : 'Modelo padrão';
       if (src) {
         const from = slotOf(src.id);
         c.note.textContent = from === i + 1 ? `Cadastrado no slot #${from}.` : `Vem do slot #${from}.`;
@@ -947,7 +955,7 @@
       }
     });
 
-    // Quem sai dos slots 1–3 (ou muda de número) por causa das escolhas
+    // Quem sai dos slots 1–5 (ou muda de número) por causa das escolhas
     const moved = order
       .map((id, k) => ({ id, k }))
       .filter(({ id, k }) => id && k >= SETUP_COUNT && presets[k]?.id !== id)
@@ -967,7 +975,7 @@
       <div class="field"><label>Função exibida</label><input class="input" data-k="role" maxlength="120"></div>
       <div class="setup-media">
         <div class="drop" tabindex="0" role="button" aria-label="Foto do slot ${i + 1}">
-          <div class="hint">Foto<br>clique / <span class="kbd">Ctrl+V</span></div>
+          <div class="hint">${def.photoHint || 'Foto'}<br>clique / <span class="kbd">Ctrl+V</span></div>
           <button type="button" class="clear" title="Remover foto">×</button>
         </div>
         <div class="note"></div>
@@ -983,7 +991,7 @@
       photo: '',
       sourceId: null,
     };
-    card.querySelector('.setup-role').textContent = def.role;
+    card.querySelector('.setup-role').textContent = def.title;
     card.querySelector('.name-label').textContent = def.nameLabel;
     c.role.placeholder = def.role;
 
@@ -1045,10 +1053,11 @@
     if (setupBusy) return;
     const slots = setupCards.map((c, i) => {
       const name = c.name.value.trim();
-      const data = { name, role: c.role.value.trim() || SETUP_SLOTS[i].role, photo: c.photo };
+      const def = SETUP_SLOTS[i];
+      const data = { name, role: c.role.value.trim() || def.role, photo: c.photo };
       if (c.sourceId) return { id: c.sourceId, ...data };
       if (!name && i >= presets.length) return null;   // slot inexistente deixado em branco: ignora
-      return { create: true, ...data };
+      return { create: true, ...data, ...(def.template ? { template: def.template } : {}) };
     });
     const missing = slots.findIndex((s) => s && !s.name);
     if (missing !== -1) {

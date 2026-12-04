@@ -37,6 +37,7 @@ const TEMPLATES = Object.freeze([
   'modern', 'clean', 'news', 'cyber',
   'podcast', 'sports', 'minimal', 'split', 'elegant', 'soft', 'breaking', 'gradient',
   'frosted', 'classic', 'outline', 'inline', 'verse', 'ribbon', 'spotlight', 'stack', 'subscribe', 'worship',
+  'instagram',
 ]);
 
 // Posição (canto inferior esquerdo do card, em px da tela 1920x1080) e escala.
@@ -424,8 +425,15 @@ app.post('/api/slots/swap', route(async (req, res) => {
   res.json({ ok: true, a, b, presets });
 }));
 
-// Função padrão dos 3 primeiros slots (usada quando "role" não é enviado em /api/slots/setup).
-const SETUP_ROLES = Object.freeze(['Ministro de Louvor', 'Orador', 'Mensagem']);
+// Padrões dos 5 slots do culto em /api/slots/setup: "role" vale quando não é enviado;
+// "template" vale só para um preset novo (criado agora) quando o modelo não é enviado.
+const SETUP_DEFAULTS = Object.freeze([
+  { role: 'Ministro de Louvor' },
+  { role: 'Orador' },
+  { role: 'Mensagem' },
+  { role: 'Inscreva-se no canal', template: 'subscribe' },
+  { role: 'Siga no Instagram', template: 'instagram' },
+]);
 
 // Configura vários slots de uma vez: { "slots": [ {name, role, photo...}, {...}, {...} ] }
 // O item i vai para o slot i+1; itens null/sem campos são ignorados. Só os campos enviados mudam.
@@ -445,8 +453,11 @@ app.post('/api/slots/setup', route(async (req, res) => {
       const slot = i + 1;
       if (slot > presets.length + 1) throw new HttpError(400, `Slot ${slot}: preencha os slots anteriores primeiro.`);
       // Função padrão só para quem é digitado agora (um preset escolhido por "id" mantém a dele).
-      const role = item.role === undefined && item.id === undefined && SETUP_ROLES[i] ? { role: SETUP_ROLES[i] } : {};
+      const def = SETUP_DEFAULTS[i] || {};
+      const role = item.role === undefined && item.id === undefined && def.role ? { role: def.role } : {};
       const input = { ...item, ...role };
+      const isNew = item.id === undefined && (slot > presets.length || item.create === true || item.create === 'true');
+      if (isNew && item.template === undefined && def.template) input.template = def.template;
 
       if (item.id !== undefined) {
         const j = presets.findIndex((p) => p.id === item.id);
