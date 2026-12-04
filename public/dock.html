@@ -219,7 +219,7 @@
   .section-title .btn { height: 22px; padding: 0 8px; font-size: 10px; text-transform: none; letter-spacing: .02em; }
   .section-title .right { display: inline-flex; align-items: center; gap: 6px; }
 
-  /* ---------- Configurar slots 1–5 ---------- */
+  /* ---------- Configurar slots 1–6 ---------- */
   .setup-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
   .setup-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); padding: 8px; }
   .setup-card.focus { border-color: var(--focus); }
@@ -344,7 +344,7 @@
   <div class="section-title">
     <span>Presets / Slots</span>
     <span class="right">
-      <button type="button" id="btnSetup" class="btn btn-ghost" title="Configurar o culto: louvor, orador, mensagem, YouTube e Instagram (slots 1–5) de uma vez (Alt+C)">⚙ Slots 1–5</button>
+      <button type="button" id="btnSetup" class="btn btn-ghost" title="Configurar o culto: louvor, orador, mensagem, YouTube, Instagram e um livre (slots 1–6) de uma vez (Alt+C)">⚙ Slots 1–6</button>
       <span id="count">0</span>
     </span>
   </div>
@@ -354,11 +354,11 @@
   </div>
   <div id="list" class="list"></div>
 
-  <!-- Modal configurar slots 1–5 -->
+  <!-- Modal configurar slots 1–6 -->
   <div id="setupModal" class="modal" aria-hidden="true">
     <form id="setupForm" class="sheet" role="dialog" aria-modal="true" aria-labelledby="setupTitle" autocomplete="off" novalidate>
       <div class="sheet-head">
-        <h2 id="setupTitle">Configurar culto — slots 1–5</h2>
+        <h2 id="setupTitle">Configurar culto — slots 1–6</h2>
         <button type="button" class="x" data-close aria-label="Fechar">×</button>
       </div>
       <div class="sheet-body">
@@ -859,8 +859,8 @@
 
   els.swapCancel.addEventListener('click', cancelSwap);
 
-  /* ================= Configurar slots 1–5 ================= */
-  // Função padrão de cada um dos 5 primeiros slots (vai no campo "Função / Cargo").
+  /* ================= Configurar slots 1–6 ================= */
+  // Função padrão de cada um dos 6 primeiros slots (vai no campo "Função / Cargo").
   // "template" = modelo usado quando o slot recebe um cadastro novo (o servidor aplica o mesmo padrão).
   const SETUP_SLOTS = [
     { title: 'Ministro de Louvor', role: 'Ministro de Louvor', nameLabel: 'Nome do ministro de louvor' },
@@ -868,6 +868,7 @@
     { title: 'Mensagem', role: 'Mensagem', nameLabel: 'Título da mensagem' },
     { title: 'YouTube', role: 'Inscreva-se no canal', nameLabel: 'Nome do canal', template: 'subscribe', photoHint: 'Logo' },
     { title: 'Instagram', role: 'Siga no Instagram', nameLabel: '@ do perfil', template: 'instagram', photoHint: 'Logo' },
+    { title: 'Livre', role: '', nameLabel: 'Nome', rolePlaceholder: 'Função (opcional)' },
   ];
   const SETUP_COUNT = SETUP_SLOTS.length;
   let setupCards = [];      // [{ card, select, name, role, drop, what, note, photo, sourceId }]
@@ -955,7 +956,7 @@
       }
     });
 
-    // Quem sai dos slots 1–5 (ou muda de número) por causa das escolhas
+    // Quem sai dos slots 1–6 (ou muda de número) por causa das escolhas
     const moved = order
       .map((id, k) => ({ id, k }))
       .filter(({ id, k }) => id && k >= SETUP_COUNT && presets[k]?.id !== id)
@@ -993,7 +994,7 @@
     };
     card.querySelector('.setup-role').textContent = def.title;
     card.querySelector('.name-label').textContent = def.nameLabel;
-    c.role.placeholder = def.role;
+    c.role.placeholder = def.rolePlaceholder || def.role;
 
     card.addEventListener('focusin', () => setupActivate(i));
     card.addEventListener('pointerdown', () => setupActivate(i));

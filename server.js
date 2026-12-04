@@ -425,7 +425,7 @@ app.post('/api/slots/swap', route(async (req, res) => {
   res.json({ ok: true, a, b, presets });
 }));
 
-// Padrões dos 5 slots do culto em /api/slots/setup: "role" vale quando não é enviado;
+// Padrões dos slots do culto em /api/slots/setup (o slot 6 é livre, sem padrão): "role" vale quando não é enviado;
 // "template" vale só para um preset novo (criado agora) quando o modelo não é enviado.
 const SETUP_DEFAULTS = Object.freeze([
   { role: 'Ministro de Louvor' },
