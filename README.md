@@ -46,6 +46,8 @@ Teste no navegador com fundo xadrez: `http://localhost:3000/overlay.html?preview
 | Permutar dois slots | `POST /api/slots/swap?a=1&b=3` (ou JSON `{"a":1,"b":3}`) |
 | Alterar um slot (só os campos enviados) | `POST /api/slots/2?name=...&role=...` · `N = total+1` cria um slot novo |
 | Configurar vários slots de uma vez | `POST /api/slots/setup` + `{"slots":[{"name":"...","role":"..."},{...},{...}]}` (item 1 → slot 1; `null` ignora; sem `role`, os slots 1–5 recebem "Ministro de Louvor", "Orador", "Mensagem", "Inscreva-se no canal" e "Siga no Instagram"; sem `template`, um preset novo nos slots 4 e 5 usa os modelos `subscribe` e `instagram`; `"id":"<id>"` põe um preset já cadastrado no slot, trocando de lugar com o atual; `"create":true` cadastra um novo e manda o atual para o fim) |
+| Trocar a cena do OBS | `POST /api/obs/scene?name=Gimbal%201` (precisa do servidor WebSocket do OBS ligado; senha em `obs-config.json`, fora do git: `{"url":"ws://127.0.0.1:4455","password":"..."}`) |
+| Listar cenas do OBS | `GET /api/obs/scenes` |
 | Upload de foto | `POST /api/upload` + `{"image":"data:image/png;base64,..."}` |
 | Estado atual | `GET /api/state` |
 
@@ -69,11 +71,13 @@ Geral: Principal azul · Palco turquesa · Gimbal 1 verde · Gimbal 2 amarelo ·
 Lower thirds: Louvor ouro · Orador azul-céu · Mensagem verde · YouTube vermelho · Instagram rosa · Livre violeta.
 Os números nos lower thirds (#1–#6) são os slots do "Configurar culto". Para mudar nomes, cores ou desenhos, edite `macro-deck/gerar-icones.js` e rode `node macro-deck/gerar-icones.js` (usa o Edge instalado para gerar os PNGs).
 
+**Montar o deck no Macro Deck 3:** importe os PNG de `com-texto` no pacote "Imported Icons", **saia** do Macro Deck (bandeja → Sair) e rode `node macro-deck/criar-deck.js`. Ele monta a pasta Home em 7×3 para tablet na horizontal — linha 1: cenas do OBS (`Câmera Fixa`, `Câmera Palco`, `Gimbal 1`, `Gimbal 2`, `Gimbal 3`, `PTZ`, `Projeção Holyrics`); linha 2 vazia; linha 3: lower thirds 1–6 (somem sozinhos pelo auto-hide) e a cena `Ofertas e Dízimos` (QR code) — e guarda o perfil anterior em `<id>.json.antes-deck-culto`. Os nomes das cenas precisam ser iguais aos do OBS (ajuste em `criar-deck.js` se mudar).
+
 ## Dock
 
 Lista de presets com **TAKE · Editar · Excluir** por slot, botão **+** para criar, **HIDE** e ON AIR no topo e pré-visualização colapsável.
 
-**Estúdio (tamanho real):** no modal de editar/criar, clique em **⛶ Tamanho real** para ver a tela 1920×1080 em 100% (ou 75%, 50%, 33%, ajustar), com fundo de simulação (xadrez, preto, cinza, verde, imagem/print do culto ou câmera ao vivo), guias de área segura de TV e ímã (encaixe nas áreas seguras e grade de 10 px). Para usar em 100%, abra o Dock numa janela grande do navegador: `http://localhost:3000/dock.html`.
+**Estúdio (tamanho real):** no modal de editar/criar, clique em **⛶ Tamanho real** para ver a tela 1920×1080 em 100% (ou 75%, 50%, 33%, ajustar), com fundo de simulação (xadrez, preto, cinza, verde, imagem/print do culto ou câmera ao vivo), guias de área segura de TV e ímã (encaixe nas áreas seguras e grade de 10 px). Para usar em 100%, abra o Dock numa janela grande do navegador: `http://localhost:3000/dock.html`. Dentro do OBS, o botão **↗ Janela** do editor abre a mesma edição (inclusive o que ainda não foi salvo) no navegador padrão do Windows, já em tamanho real.
 
 **Permutar slots:** clique no número **#N** de um slot e depois no número de outro — os dois trocam de lugar (`Esc` cancela).
 

@@ -417,6 +417,7 @@
             <span id="zoomInfo" class="zoom-info studio-only"></span>
             <button type="button" id="pvReplay" class="pv-btn" title="Ver a animação de entrada">▶ Animar</button>
             <button type="button" id="pvStudio" class="pv-btn" title="Abrir a tela 1920×1080 em tamanho real">⛶ Tamanho real</button>
+            <button type="button" id="pvPopout" class="pv-btn" title="Continuar esta edição numa janela do navegador (tela inteira)">↗ Janela</button>
           </div>
           <div id="pvViewport" class="pv-viewport">
             <div id="pvCanvas" class="pv-canvas" data-bg="checker">
@@ -545,7 +546,7 @@
   const $ = (id) => document.getElementById(id);
   const els = {
     conn: $('conn'), air: $('air'), now: $('now'), hide: $('btnHide'),
-    pvBox: $('pvBox'), pvReplay: $('pvReplay'), pvStudio: $('pvStudio'),
+    pvBox: $('pvBox'), pvReplay: $('pvReplay'), pvStudio: $('pvStudio'), pvPopout: $('pvPopout'),
     pvViewport: $('pvViewport'), pvCanvas: $('pvCanvas'), pvCam: $('pvCam'),
     pvZoom: $('pvZoom'), pvBg: $('pvBg'), pvBgPick: $('pvBgPick'), pvBgFile: $('pvBgFile'),
     pvGuidesChk: $('pvGuidesChk'), pvSnapChk: $('pvSnapChk'), zoomInfo: $('zoomInfo'),
@@ -1403,6 +1404,42 @@
   }
 
   els.pvStudio.addEventListener('click', () => setStudio(!isStudio()));
+
+  /* ---------- Abrir a edição numa janela do navegador ----------
+     No Dock do OBS, window.open abre no navegador padrão do Windows.
+     O rascunho (inclusive o que ainda não foi salvo) vai no #hash da URL. */
+  els.pvPopout.addEventListener('click', () => {
+    const draft = { id: editingId, ...readForm() };
+    if (String(draft.photo).startsWith('data:')) draft.photo = '';
+    const url = `${location.origin}${location.pathname}#edit=${encodeURIComponent(JSON.stringify(draft))}`;
+    const win = window.open(url, '_blank');
+    if (win === null && !window.obsstudio) { toast('O navegador bloqueou a janela.', true); return; }
+    closeModal();
+    toast('Edição aberta no navegador.');
+  });
+
+  let pendingEdit = null;
+  try {
+    const m = location.hash.match(/^#edit=(.+)$/);
+    if (m) pendingEdit = JSON.parse(decodeURIComponent(m[1]));
+  } catch { pendingEdit = null; }
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+
+  function openPendingEdit() {
+    if (!pendingEdit) return;
+    const d = pendingEdit;
+    pendingEdit = null;
+    const preset = d.id ? presets.find((p) => p.id === d.id) : null;
+    openModal(preset ?? null);
+    els.name.value = d.name ?? '';
+    els.role.value = d.role ?? '';
+    if (TEMPLATES.includes(d.template)) els.template.value = d.template;
+    els.autoHide.value = Number(d.autoHide) || 0;
+    setGeoInputs(d);
+    setPhoto(d.photo ?? '');
+    setStudio(true);
+    sendPreview(true);
+  }
   els.pvZoom.addEventListener('change', () => { prefs.zoom = els.pvZoom.value; savePrefs(); applyZoom(); });
   els.pvGuidesChk.addEventListener('change', () => { prefs.guides = els.pvGuidesChk.checked; savePrefs(); els.pvBox.classList.toggle('guides', prefs.guides); });
   els.pvSnapChk.addEventListener('change', () => { prefs.snap = els.pvSnapChk.checked; savePrefs(); sendEditorOptions(); });
@@ -1446,6 +1483,7 @@
         presets = list;
         if (swapId && !presets.some((p) => p.id === swapId)) cancelSwap();
         renderPresets();
+        openPendingEdit();
         if (isSetupOpen()) {
           // Preset escolhido foi excluído em outro lugar: o cartão vira "novo cadastro" com o que já foi digitado.
           setupCards.forEach((c) => { if (c.sourceId && !presets.some((p) => p.id === c.sourceId)) c.sourceId = null; });

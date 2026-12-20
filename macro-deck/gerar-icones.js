@@ -38,6 +38,7 @@ const C = {
   ouro: '#fbbf24',
   ceu: '#38bdf8',
   esmeralda: '#34d399',
+  prata: '#e2e8f0',
   youtube: '#ff3040',
   instagram: '#e1306c',
 };
@@ -86,6 +87,25 @@ const GLYPHS = {
     <rect x="2.4" y="2.8" width="19.2" height="13" rx="1.4"/>
     <path d="M6.4 7.2h11.2M7.8 10.1h8.4M9.4 13h5.2" stroke="${A}"/>
     <path d="M12 15.8v4.2M12 20 8 22.2M12 20l4 2.2"/>`,
+
+  qrcode: (A) => `
+    <rect x="3" y="3" width="6.4" height="6.4" rx="1.2"/>
+    <rect x="14.6" y="3" width="6.4" height="6.4" rx="1.2"/>
+    <rect x="3" y="14.6" width="6.4" height="6.4" rx="1.2"/>
+    <g stroke="none" fill="${A}">
+      <rect x="5.1" y="5.1" width="2.2" height="2.2" rx=".4"/>
+      <rect x="16.7" y="5.1" width="2.2" height="2.2" rx=".4"/>
+      <rect x="5.1" y="16.7" width="2.2" height="2.2" rx=".4"/>
+    </g>
+    <g stroke="none" fill="#fff">
+      <rect x="11" y="3" width="2" height="2" rx=".3"/><rect x="11" y="7.2" width="2" height="2" rx=".3"/>
+      <rect x="3" y="11" width="2" height="2" rx=".3"/><rect x="7.2" y="11" width="2" height="2" rx=".3"/>
+      <rect x="11" y="11" width="2" height="2" rx=".3"/><rect x="15" y="11" width="2" height="2" rx=".3"/>
+      <rect x="19" y="11" width="2" height="2" rx=".3"/><rect x="11" y="15" width="2" height="2" rx=".3"/>
+      <rect x="15" y="15" width="2" height="2" rx=".3"/><rect x="19" y="15" width="2" height="2" rx=".3"/>
+      <rect x="11" y="19" width="2" height="2" rx=".3"/><rect x="15" y="19" width="2" height="2" rx=".3"/>
+    </g>
+    <rect x="19" y="19" width="2" height="2" rx=".3" stroke="none" fill="${A}"/>`,
 
   louvor: (A) => `
     <rect x="8.6" y="1.8" width="6.8" height="11.4" rx="3.4"/>
@@ -140,14 +160,14 @@ const BUTTONS = [
   { file: '05-cam-gimbal-3', glyph: 'gimbal', accent: C.laranja, tag: 'CAM', label: 'GIMBAL 3', sub: 'CÂMERA MÓVEL', badge: '3', live: 'AO VIVO' },
   { file: '06-cam-ptz', glyph: 'ptz', accent: C.rosa, tag: 'CAM', label: 'PTZ', sub: 'ROBÓTICA', live: 'AO VIVO' },
   { file: '07-projecao-holyrics', glyph: 'projecao', accent: C.violeta, tag: 'TELA', label: 'PROJEÇÃO', sub: 'HOLYRICS', live: 'AO VIVO' },
+  { file: '08-ofertas-qrcode', glyph: 'qrcode', accent: C.prata, tag: 'TELA', label: 'OFERTAS', sub: 'DÍZIMOS · QR CODE', live: 'AO VIVO' },
   // Grupo lower thirds (slots 1–6 do "Configurar culto")
   { file: '11-lt-ministro-louvor', glyph: 'louvor', accent: C.ouro, tag: 'LT', label: 'LOUVOR', sub: 'MINISTRO', badge: '1', live: 'NO AR' },
   { file: '12-lt-orador', glyph: 'orador', accent: C.ceu, tag: 'LT', label: 'ORADOR', sub: 'PREGADOR', badge: '2', live: 'NO AR' },
   { file: '13-lt-mensagem', glyph: 'mensagem', accent: C.esmeralda, tag: 'LT', label: 'MENSAGEM', sub: 'TÍTULO', badge: '3', live: 'NO AR' },
   { file: '14-lt-youtube', glyph: 'youtube', accent: C.youtube, tag: 'LT', label: 'YOUTUBE', sub: 'INSCREVA-SE', badge: '4', live: 'NO AR' },
   { file: '15-lt-instagram', glyph: 'instagram', accent: C.instagram, tag: 'LT', label: 'INSTAGRAM', sub: 'SIGA', badge: '5', live: 'NO AR' },
-  { file: '16-lt-livre', glyph: 'livre', accent: C.violeta, tag: 'LT', label: 'LIVRE', sub: 'LOWER THIRD', badge: '6', live: 'NO AR' },
-];
+  { file: '16-lt-livre', glyph: 'livre', accent: C.violeta, tag: 'LT', label: 'LIVRE', sub: 'LOWER THIRD', badge: '6', live: 'NO AR' },];
 
 /* -------------------------------------------------------------- Montagem */
 const FONT = "'Segoe UI', 'Segoe UI Variable Display', Arial, sans-serif";

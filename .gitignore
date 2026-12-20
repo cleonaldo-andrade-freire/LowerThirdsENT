@@ -4,6 +4,7 @@ node_modules/
 # Dados locais de cada computador
 uploads/*
 !uploads/.gitkeep
+obs-config.json
 presets.json.tmp
 presets.corrupt-*.json
 

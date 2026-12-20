@@ -14,6 +14,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { createObsBridge } from './obs-bridge.js';
 
 /* ------------------------------------------------------------------ */
 /* Configuração                                                        */
@@ -499,6 +500,22 @@ app.post('/api/upload', route(async (req, res) => {
   res.status(201).json({ ok: true, ...saved });
 }));
 
+/* --- OBS (troca de cena para o Macro Deck) --- */
+const obs = createObsBridge(__dirname);
+
+// Lista as cenas do OBS e a cena no ar.
+app.get('/api/obs/scenes', route(async (req, res) => {
+  res.json({ ok: true, ...(await obs.listScenes()) });
+}));
+
+// Põe uma cena no ar: POST /api/obs/scene?name=Gimbal%201 (ou JSON { "name": "Gimbal 1" })
+app.post('/api/obs/scene', route(async (req, res) => {
+  const name = cleanString(readInput(req).name, 200);
+  if (!name) throw new HttpError(400, 'Informe o nome da cena: ?name=...');
+  await obs.setScene(name);
+  res.json({ ok: true, scene: name });
+}));
+
 /* --- 404 da API --- */
 app.use('/api', (req, res) => res.status(404).json({ ok: false, error: `Rota não encontrada: ${req.method} ${req.originalUrl}` }));
 
@@ -606,6 +623,7 @@ async function shutdown(signal) {
   console.log(`\n[${signal}] Encerrando...`);
   clearTimeout(hideTimer);
   clearInterval(heartbeat);
+  obs.close();
   for (const ws of wss.clients) ws.close(1001, 'Servidor encerrando');
   await saveChain;
   server.close(() => process.exit(0));

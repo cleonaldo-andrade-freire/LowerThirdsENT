@@ -1,0 +1,789 @@
+{
+    "trigger":  {
+                    "triggerId":  "onShortPress",
+                    "triggerType":  "onShortPress",
+                    "triggerLabel":  "Toque curto"
+                },
+    "action":  {
+                   "id":  "86250f53-ddac-4957-8ad8-16b13b3e2869",
+                   "type":  "action",
+                   "blockType":  "app.macro-deck.http.send-request",
+                   "label":  "Enviar requisição HTTP",
+                   "color":  "#3b82f6",
+                   "integrationId":  "app.macro-deck.http",
+                   "actionId":  "send-request",
+                   "parameters":  [
+                                      {
+                                          "name":  "method",
+                                          "type":  "choice",
+                                          "label":  "Método",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  "GET",
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "options":  [
+                                                          {
+                                                              "label":  "GET",
+                                                              "value":  "GET"
+                                                          },
+                                                          {
+                                                              "label":  "POST",
+                                                              "value":  "POST"
+                                                          },
+                                                          {
+                                                              "label":  "PUT",
+                                                              "value":  "PUT"
+                                                          },
+                                                          {
+                                                              "label":  "PATCH",
+                                                              "value":  "PATCH"
+                                                          },
+                                                          {
+                                                              "label":  "DELETE",
+                                                              "value":  "DELETE"
+                                                          },
+                                                          {
+                                                              "label":  "HEAD",
+                                                              "value":  "HEAD"
+                                                          },
+                                                          {
+                                                              "label":  "OPTIONS",
+                                                              "value":  "OPTIONS"
+                                                          },
+                                                          {
+                                                              "label":  "QUERY",
+                                                              "value":  "QUERY"
+                                                          }
+                                                      ],
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "value":  "POST"
+                                      },
+                                      {
+                                          "name":  "url",
+                                          "type":  "url",
+                                          "label":  "URL",
+                                          "autoPrefixHttps":  true,
+                                          "defaultValue":  null,
+                                          "required":  true,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "value":  "http://127.0.0.1:3000/api/take/slot/1"
+                                      },
+                                      {
+                                          "name":  "query",
+                                          "type":  "keyvalue",
+                                          "label":  "Parâmetros de consulta",
+                                          "description":  "Acrescentado à URL e codificado em porcentagem. Os valores aceitam variáveis, os nomes não.",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  null,
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "value":  {
+
+                                                    }
+                                      },
+                                      {
+                                          "name":  "headers",
+                                          "type":  "keyvalue",
+                                          "label":  "Cabeçalhos",
+                                          "description":  "Os valores aceitam variáveis, os nomes não. Coloque chaves de API e tokens nos campos de autenticação abaixo: valores digitados aqui são armazenados sem criptografia e viajam dentro dos perfis exportados.",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  null,
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "value":  {
+
+                                                    }
+                                      },
+                                      {
+                                          "name":  "authType",
+                                          "type":  "choice",
+                                          "label":  "Autenticação",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  "none",
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "options":  [
+                                                          {
+                                                              "label":  "none",
+                                                              "value":  "none"
+                                                          },
+                                                          {
+                                                              "label":  "basic",
+                                                              "value":  "basic"
+                                                          },
+                                                          {
+                                                              "label":  "bearer",
+                                                              "value":  "bearer"
+                                                          },
+                                                          {
+                                                              "label":  "header",
+                                                              "value":  "header"
+                                                          }
+                                                      ],
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "value":  "none"
+                                      },
+                                      {
+                                          "name":  "authUsername",
+                                          "type":  "string",
+                                          "label":  "Nome de usuário",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  null,
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "visibleWhen":  {
+                                                              "parameterName":  "authType",
+                                                              "values":  [
+                                                                             "basic"
+                                                                         ]
+                                                          },
+                                          "value":  ""
+                                      },
+                                      {
+                                          "name":  "authSecret",
+                                          "type":  "secret",
+                                          "label":  "Senha / token",
+                                          "description":  "Armazenado criptografado; convertido para texto simples somente na execução.",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  null,
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "visibleWhen":  {
+                                                              "parameterName":  "authType",
+                                                              "values":  [
+                                                                             "basic",
+                                                                             "bearer",
+                                                                             "header"
+                                                                         ]
+                                                          },
+                                          "value":  null
+                                      },
+                                      {
+                                          "name":  "authHeaderName",
+                                          "type":  "string",
+                                          "label":  "Nome do cabeçalho",
+                                          "placeholder":  "X-Api-Key",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  null,
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "visibleWhen":  {
+                                                              "parameterName":  "authType",
+                                                              "values":  [
+                                                                             "header"
+                                                                         ]
+                                                          },
+                                          "value":  ""
+                                      },
+                                      {
+                                          "name":  "bodyType",
+                                          "type":  "choice",
+                                          "label":  "Tipo do corpo",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  "none",
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "options":  [
+                                                          {
+                                                              "label":  "none",
+                                                              "value":  "none"
+                                                          },
+                                                          {
+                                                              "label":  "json",
+                                                              "value":  "json"
+                                                          },
+                                                          {
+                                                              "label":  "form",
+                                                              "value":  "form"
+                                                          },
+                                                          {
+                                                              "label":  "text",
+                                                              "value":  "text"
+                                                          },
+                                                          {
+                                                              "label":  "multipart",
+                                                              "value":  "multipart"
+                                                          }
+                                                      ],
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "value":  "none"
+                                      },
+                                      {
+                                          "name":  "jsonBody",
+                                          "type":  "json",
+                                          "label":  "Corpo JSON",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  null,
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "visibleWhen":  {
+                                                              "parameterName":  "bodyType",
+                                                              "values":  [
+                                                                             "json"
+                                                                         ]
+                                                          },
+                                          "value":  ""
+                                      },
+                                      {
+                                          "name":  "formBody",
+                                          "type":  "keyvalue",
+                                          "label":  "Campos de formulário",
+                                          "description":  "Codificado em URL para um corpo \"form\", ou os campos de texto enviados junto com o arquivo em um corpo \"multipart\".",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  null,
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "visibleWhen":  {
+                                                              "parameterName":  "bodyType",
+                                                              "values":  [
+                                                                             "form",
+                                                                             "multipart"
+                                                                         ]
+                                                          },
+                                          "value":  {
+
+                                                    }
+                                      },
+                                      {
+                                          "name":  "textBody",
+                                          "type":  "string",
+                                          "label":  "Corpo de texto",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  null,
+                                          "required":  false,
+                                          "multiline":  true,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "visibleWhen":  {
+                                                              "parameterName":  "bodyType",
+                                                              "values":  [
+                                                                             "text"
+                                                                         ]
+                                                          },
+                                          "value":  ""
+                                      },
+                                      {
+                                          "name":  "filePath",
+                                          "type":  "file",
+                                          "label":  "Arquivo para envio",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  null,
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "visibleWhen":  {
+                                                              "parameterName":  "bodyType",
+                                                              "values":  [
+                                                                             "multipart"
+                                                                         ]
+                                                          },
+                                          "value":  ""
+                                      },
+                                      {
+                                          "name":  "fileFieldName",
+                                          "type":  "string",
+                                          "label":  "Nome do campo de arquivo",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  "file",
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "visibleWhen":  {
+                                                              "parameterName":  "bodyType",
+                                                              "values":  [
+                                                                             "multipart"
+                                                                         ]
+                                                          },
+                                          "value":  "file"
+                                      },
+                                      {
+                                          "name":  "contentType",
+                                          "type":  "string",
+                                          "label":  "Substituição do tipo de conteúdo",
+                                          "description":  "Opcional. Substitui o tipo de conteúdo que o tipo do corpo usaria.",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  null,
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "visibleWhen":  {
+                                                              "parameterName":  "bodyType",
+                                                              "values":  [
+                                                                             "json",
+                                                                             "form",
+                                                                             "text"
+                                                                         ]
+                                                          },
+                                          "value":  ""
+                                      },
+                                      {
+                                          "name":  "expectedStatus",
+                                          "type":  "string",
+                                          "label":  "Status esperado",
+                                          "description":  "Um código de status, uma classe (2xx), um intervalo inclusivo (200-204), uma lista separada por vírgulas ou */any. Vazio significa 2xx.",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  "2xx",
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "value":  "2xx"
+                                      },
+                                      {
+                                          "name":  "captures",
+                                          "type":  "keyvalue",
+                                          "label":  "Capturas",
+                                          "description":  "Nome da variável -\u003e seletor. Seletores reservados: $status, $ok, $duration, $body, $truncated, $headers, $header:\u003cnome\u003e. Qualquer outro valor é um caminho JSON (ex.: data.items[0].name). Os seletores reservados têm prioridade, então um campo do corpo chamado \"status\" deve ser acessado como \"$.status\". $body é gravado sem espaços em branco no início ou no fim.",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  null,
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "value":  {
+
+                                                    }
+                                      },
+                                      {
+                                          "name":  "timeout",
+                                          "type":  "duration",
+                                          "label":  "Tempo limite",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  30000,
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  1000,
+                                          "max":  300000,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "value":  30000
+                                      },
+                                      {
+                                          "name":  "followRedirects",
+                                          "type":  "boolean",
+                                          "label":  "Seguir redirecionamentos",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  true,
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "value":  true
+                                      },
+                                      {
+                                          "name":  "validateTls",
+                                          "type":  "boolean",
+                                          "label":  "Validar certificado TLS",
+                                          "description":  "Desative somente para um dispositivo na própria rede que usa um certificado autoassinado.",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  true,
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  null,
+                                          "max":  null,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "value":  true
+                                      },
+                                      {
+                                          "name":  "maxResponseBytes",
+                                          "type":  "number",
+                                          "label":  "Tamanho máximo da resposta (bytes)",
+                                          "autoPrefixHttps":  false,
+                                          "defaultValue":  262144,
+                                          "required":  false,
+                                          "multiline":  false,
+                                          "supportsReset":  false,
+                                          "literalOnly":  false,
+                                          "validationRegex":  null,
+                                          "maxLength":  null,
+                                          "min":  1024,
+                                          "max":  10485760,
+                                          "step":  null,
+                                          "showSlider":  false,
+                                          "allowAlpha":  null,
+                                          "searchable":  null,
+                                          "dynamicOptions":  false,
+                                          "optionsSourceId":  null,
+                                          "allowSelf":  true,
+                                          "widgetTypes":  [
+
+                                                          ],
+                                          "fileExtensions":  null,
+                                          "language":  null,
+                                          "variableInsertFormat":  null,
+                                          "value":  262144
+                                      }
+                                  ]
+               },
+    "buttonDefaults":  {
+                           "stateMode":  false,
+                           "fontSize":  14,
+                           "textAlign":  "center",
+                           "labelPosition":  "center",
+                           "labelShadow":  true,
+                           "labelOutlineWidth":  1,
+                           "labelBoxBorderWidth":  1,
+                           "border":  {
+                                          "style":  "off"
+                                      }
+                       }
+}
