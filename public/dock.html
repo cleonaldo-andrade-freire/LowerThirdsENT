@@ -337,6 +337,7 @@
     <span id="conn" class="conn" title="Conectando ao servidor…"></span>
     <span id="air" class="air">OFF AIR</span>
     <span id="now" class="now"></span>
+    <button type="button" id="btnPopout" class="btn btn-ghost btn-hide" title="Abrir o painel numa janela do navegador (tela inteira)">↗</button>
     <button type="button" id="btnHide" class="btn btn-red btn-hide" title="Ocultar (Ctrl+Shift+H)">HIDE</button>
   </header>
 
@@ -1416,6 +1417,10 @@
     if (win === null && !window.obsstudio) { toast('O navegador bloqueou a janela.', true); return; }
     closeModal();
     toast('Edição aberta no navegador.');
+  });
+
+  $('btnPopout').addEventListener('click', () => {
+    if (window.open(location.origin + location.pathname, '_blank') === null && !window.obsstudio) toast('O navegador bloqueou a janela.', true);
   });
 
   let pendingEdit = null;
