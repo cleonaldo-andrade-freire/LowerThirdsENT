@@ -19,8 +19,9 @@ Quando uma tela mudar, dentro de `treinamento/videos`:
 2. `node lote.mjs ensaio C02` confere o roteiro, sem voz nem vídeo, e `node folha.mjs C02` junta as fotos em uma folha
 3. `node vozes.mjs` gera as narrações novas
 4. `node lote.mjs gravar C02` grava em `public/ajuda/videos/C02.mp4`
-5. `node preparar.mjs` faz as capas, acerta as durações e atualiza as imagens do manual com o último ensaio
-6. Faça o commit e rode `node publicar.mjs` para atualizar a página na internet
+5. `node conferir.mjs C02` confere se a imagem acompanha a voz
+6. `node preparar.mjs` faz as capas, acerta as durações e atualiza as imagens do manual com o último ensaio
+7. Faça o commit e rode `node publicar.mjs` para atualizar a página na internet
 
 `node modelos.mjs` refaz a galeria de modelos do manual. `node figuras.mjs` redesenha as pessoas fictícias.
 
