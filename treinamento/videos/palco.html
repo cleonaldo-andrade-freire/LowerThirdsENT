@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><title>Palco da gravação</title>
+<!-- Tela de 1920×1080 que vira o vídeo: saída do OBS simulada + painel real + legenda. Servida pelo motor na mesma origem do app. -->
+<style>
+@font-face{font-family:Archivo;src:url(/palco/fontes/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
+*{box-sizing:border-box}
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0e0f13;color:#e7e9f0;font-family:Archivo,sans-serif;--t:.55s cubic-bezier(.3,0,.1,1)}
+#topo{position:absolute;left:60px;right:60px;top:26px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.marca{font-weight:800;font-stretch:112%;font-size:30px;letter-spacing:-.01em}.marca i{font-style:normal;color:#ff5b5b}
+#titulo{font-size:28px;color:#9095a8;font-weight:500}
+#programa,#painel,#esquema{position:absolute;transition:left var(--t),top var(--t),width var(--t),height var(--t),opacity .35s}
+#programa{overflow:hidden;border-radius:14px;outline:4px solid #262833;transition:left var(--t),top var(--t),width var(--t),height var(--t),opacity .35s,outline-color .25s}
+#programa.ar{outline-color:#d63a3a}
+#programa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#programa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#etq{position:absolute;right:16px;top:14px;padding:5px 14px;border-radius:7px;background:rgba(8,9,12,.72);font-size:21px;font-weight:600;color:#cdd1df}
+#programa.ar #etq{background:#d63a3a;color:#fff}
+#painel{overflow:hidden;border-radius:14px;outline:4px solid #262833;background:#17181d}
+#painel iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0}
+#esquema{opacity:0;pointer-events:none;font-family:"Segoe UI",sans-serif}
+#esquema.on{opacity:1;pointer-events:auto}
+#legenda{position:absolute;left:60px;display:flex;align-items:flex-start;font-size:42px;line-height:1.28;font-weight:600;text-wrap:balance;color:#fff;transition:top var(--t),width var(--t)}
+#cartela{position:absolute;inset:0;background:#0e0f13;padding:60px 110px;z-index:50;opacity:0;transition:opacity .4s;pointer-events:none}
+#cartela.on{opacity:1}
+#cartela h1{font-size:132px;line-height:1;font-weight:800;font-stretch:108%;letter-spacing:-.03em;margin:0;max-width:1500px;text-wrap:balance}
+#cartela p{font-size:44px;line-height:1.35;color:#aab0c2;margin:34px 0 0;max-width:1200px}
+#cartela .faixa{position:absolute;left:110px;bottom:220px;display:flex;align-items:stretch;border-radius:10px;overflow:hidden;font-size:34px;font-weight:700}
+#cartela .faixa b{background:#d63a3a;padding:20px 26px}#cartela .faixa span{background:#262833;padding:20px 30px;font-weight:500}
+#cartela.fim .faixa b{background:#1fae5b}
+#cursor{position:absolute;left:0;top:0;width:34px;height:44px;z-index:60;transform:translate(1500px,1040px);filter:drop-shadow(0 3px 5px rgba(0,0,0,.6));pointer-events:none}
+.onda{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;border:4px solid #ffcf4a;z-index:59;pointer-events:none;animation:onda .5s ease-out forwards}
+@keyframes onda{to{transform:scale(2);opacity:0}}
+#realce{position:absolute;z-index:58;border:5px solid #ffcf4a;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+#realce.on{opacity:1}
+/* peças dos esquemas */
+.jan{position:absolute;background:#2b2d35;border:1px solid #444857;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);font-size:25px;color:#e7e9f0}
+.jan>header{background:#1e2027;padding:13px 20px;font-size:23px;color:#b9bece;display:flex;justify-content:space-between}
+.jan .c{padding:22px}
+.lin{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:7px}.lin.on{background:#2f6fe4}
+.cam{display:grid;grid-template-columns:auto 1fr;gap:14px 20px;align-items:center}.cam label{color:#b9bece;text-align:right}.cam .v{background:#17181d;border:1px solid #444857;border-radius:6px;padding:9px 14px;min-height:50px}
+.bot{display:inline-block;background:#3b3e4a;border-radius:7px;padding:10px 24px}.bot.az{background:#2f6fe4}
+.nota{position:absolute;left:0;bottom:0;font-size:21px;color:#9095a8}
+.tec{display:inline-grid;place-items:center;min-width:86px;height:80px;padding:0 20px;border-radius:12px;background:#34374a;border-bottom:6px solid #1b1d27;font-weight:700;font-size:32px;transition:background .15s}.tec.on{background:#2f6fe4}
+</style>
+<body>
+<div id="topo"><div class="marca">Lower Thirds <i>ENT</i></div><div id="titulo"></div></div>
+<div id="programa"><img src="/palco/figuras/culto.png" alt=""><iframe id="overlay" src="/overlay.html?preview=1&bg=none"></iframe><div id="etq">Tela da transmissão (simulada)</div></div>
+<div id="esquema"></div>
+<div id="painel"><iframe id="dock" src="/dock.html"></iframe></div>
+<div id="legenda"></div>
+<div id="realce"></div><i id="pulso" style="position:absolute;right:0;bottom:0;width:2px;height:2px;z-index:70;background:#0e0f13"></i>
+<div id="cartela"><div class="marca"></div><div style="margin-top:210px"><h1></h1><p></p></div><div class="faixa"><b></b><span></span></div></div>
+<svg id="cursor" viewBox="0 0 34 44"><path d="M3 2v33l8-7 6 14 7-3-6-13h11z" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg>
+<script>
+const $=(i)=>document.getElementById(i);
+// programa = saída do OBS · painel = Dock real. e = ampliação do painel (texto legível no vídeo)
+const PALCOS={
+  duplo:{programa:[60,110,1160,652],painel:[1270,110,590,910,1.45],legenda:[800,1160]},
+  edicao:{programa:[60,110,860,484],painel:[970,110,890,910,1.22],legenda:[634,860]},
+  largo:{programa:[60,110,0,0],painel:[60,110,1800,776,1.2],legenda:[924,1800]},
+  esquema:{programa:[60,110,1160,652],esquema:[60,110,1160,652],painel:[1270,110,590,910,1.45],legenda:[800,1160]},
+  cheio:{esquema:[60,110,1800,776],legenda:[924,1800]},
+};
+window.palco=(nome,html)=>{
+  const P=PALCOS[nome],por=(id,r)=>{const e=$(id);if(!r){e.style.opacity=0;e.style.pointerEvents='none';return}e.style.opacity='';e.style.pointerEvents='';Object.assign(e.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'})};
+  por('programa',nome==='esquema'?null:P.programa);if(P.programa&&!P.programa[2])$('programa').style.opacity=0;
+  por('painel',P.painel);
+  if(P.painel)Object.assign($('dock').style,{width:P.painel[2]/P.painel[4]+'px',height:P.painel[3]/P.painel[4]+'px',transform:`scale(${P.painel[4]})`});
+  $('esquema').classList.toggle('on',!!P.esquema);if(P.esquema)por('esquema',P.esquema);else $('esquema').style.opacity='';
+  if(html!==undefined)$('esquema').innerHTML=html;
+  Object.assign($('legenda').style,{top:P.legenda[0]+'px',width:P.legenda[1]+'px'});
+};
+window.legenda=(t)=>{$('legenda').textContent=t};
+window.cartela=(c)=>{const e=$('cartela');if(!c)return e.classList.remove('on');e.classList.toggle('fim',!!c.fim);e.querySelector('.marca').innerHTML='Lower Thirds <i>ENT</i>';e.querySelector('h1').textContent=c.titulo;e.querySelector('p').textContent=c.linha;e.querySelector('b').textContent=c.selo;e.querySelector('span').textContent=c.rodape;e.classList.add('on')};
+window.cursor=(x,y,ms)=>{const c=$('cursor');c.style.transition=`transform ${ms}ms cubic-bezier(.4,0,.2,1)`;c.style.transform=`translate(${x-3}px,${y-2}px)`};
+window.onda=(x,y)=>{const o=document.createElement('div');o.className='onda';o.style.left=x+'px';o.style.top=y+'px';document.body.append(o);setTimeout(()=>o.remove(),520)};
+window.realce=(r)=>{const e=$('realce');if(!r)return e.classList.remove('on');Object.assign(e.style,{left:r.x-7+'px',top:r.y-7+'px',width:r.width+14+'px',height:r.height+14+'px'});e.classList.add('on')};
+const ligar=()=>{const w=new WebSocket(`ws://${location.host}/ws`);w.onmessage=(e)=>{const m=JSON.parse(e.data);if(m.type==='state')$('programa').classList.toggle('ar',m.state.visible)};w.onclose=()=>setTimeout(ligar,500)};ligar();
+palco('duplo');
+// a captura só recebe quadro quando algo muda: este ponto invisível garante que telas paradas (abertura, fim) sejam gravadas
+let pulso=0;setInterval(()=>{$('pulso').style.background=++pulso%2?'#0f1014':'#0e0f13'},120);
+</script></body></html>

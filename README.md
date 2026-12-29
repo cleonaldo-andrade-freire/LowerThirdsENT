@@ -2,6 +2,10 @@
 
 Sistema local de Lower Thirds para OBS Studio (Overlay + Dock + API HTTP/WebSocket + Macro Deck).
 
+## Vídeos e manual
+
+Botão **?** do painel (ou `http://localhost:3000/ajuda/`): 12 vídeos curtos e o manual do operador, sem precisar de internet. Também em https://cleonaldo-andrade-freire.github.io/LowerThirdsENT/. Para regravar, veja [treinamento/README.md](treinamento/README.md).
+
 ## Rodar
 
 ```bash

@@ -1,0 +1,21 @@
+{
+  "trilhas": [
+    {"id":"inicio","nome":"Primeiros passos","texto":"Para quem vai instalar e usar pela primeira vez. Assista na ordem."},
+    {"id":"preparar","nome":"Preparar o culto","texto":"O que fazer antes de a transmissão começar."},
+    {"id":"aovivo","nome":"Ao vivo","texto":"Para operar durante o culto, sem susto."}
+  ],
+  "videos": [
+    {"cod":"P01","trilha":"inicio","titulo":"Ligar o sistema","dur":"1:01","resumo":"Do primeiro clique à bolinha verde no painel.","manual":"ligar"},
+    {"cod":"P02","trilha":"inicio","titulo":"Colocar no OBS","dur":"1:01","resumo":"A tarja na transmissão e o painel dentro do OBS.","manual":"obs"},
+    {"cod":"P03","trilha":"inicio","titulo":"Conhecer o painel","dur":"0:56","resumo":"Pôr no ar, trocar e tirar.","manual":"painel"},
+    {"cod":"C01","trilha":"preparar","titulo":"Preparar o culto","dur":"1:02","resumo":"Louvor, orador, mensagem e redes sociais, de uma vez.","manual":"culto"},
+    {"cod":"C02","trilha":"preparar","titulo":"Criar uma tarja","dur":"0:45","resumo":"Nome, função, foto e o tempo na tela.","manual":"criar"},
+    {"cod":"C03","trilha":"preparar","titulo":"Escolher o modelo","dur":"0:56","resumo":"23 visuais, e como mostrar um versículo.","manual":"modelos"},
+    {"cod":"C04","trilha":"preparar","titulo":"Posição e tamanho","dur":"1:02","resumo":"Arraste a tarja para onde ela deve ficar.","manual":"posicao"},
+    {"cod":"C05","trilha":"preparar","titulo":"Organizar a lista","dur":"0:46","resumo":"Mudar a ordem, trocar dois de lugar e excluir.","manual":"lista"},
+    {"cod":"V01","trilha":"aovivo","titulo":"Durante o culto","dur":"0:56","resumo":"A sequência de um culto e os atalhos do teclado.","manual":"durante"},
+    {"cod":"V02","trilha":"aovivo","titulo":"Teclas de atalho no OBS","dur":"0:48","resumo":"Uma tecla do teclado para cada tarja.","manual":"atalhos"},
+    {"cod":"V03","trilha":"aovivo","titulo":"Botões no tablet","dur":"0:58","resumo":"O Macro Deck chama as tarjas e troca as cenas do OBS.","manual":"macrodeck"},
+    {"cod":"V04","trilha":"aovivo","titulo":"Quando algo não funciona","dur":"1:01","resumo":"O que conferir, na ordem certa.","manual":"problemas"}
+  ]
+}

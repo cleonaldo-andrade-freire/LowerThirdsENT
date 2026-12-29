@@ -1,0 +1,24 @@
+import { janela, NOTA_OBS, take, noAr } from '../comum.mjs';
+const fontes = (lista) => janela('Fontes', lista.map((t, i) => `<div class="lin ${i === 0 && lista.length > 1 ? 'on' : ''}" id="f${i}">${t}</div>`).join('') + '<div style="margin-top:14px"><span class="bot" id="mais">+</span></div>', 'left:0;top:0;width:520px');
+const menu = `<div class="jan" style="left:130px;top:150px;width:470px"><div class="c" style="padding:10px">${['Captura de tela', 'Dispositivo de captura de vídeo', 'Imagem', 'Navegador', 'Texto'].map((t) => `<div class="lin" ${t === 'Navegador' ? 'id="nav"' : ''}>${t}</div>`).join('')}</div></div>`;
+const props = janela('Propriedades de Navegador', `<div class="cam"><label>URL</label><div class="v" id="url">http://localhost:3000/overlay.html</div><label>Largura</label><div class="v" id="lar">1920</div><label>Altura</label><div class="v" id="alt">1080</div></div>
+<div id="desl" style="margin:24px 0 8px;display:flex;gap:14px;align-items:center"><span style="width:28px;height:28px;border:2px solid #9095a8;border-radius:5px;flex:none"></span>Desligar a fonte quando não estiver visível</div><div style="text-align:right;margin-top:26px"><span class="bot az" id="ok">OK</span></div>`, 'left:590px;top:0;width:1000px');
+const docks = janela('Painéis personalizáveis com URL', `<div style="display:grid;grid-template-columns:1fr 2fr;gap:12px"><span style="color:#b9bece">Nome do painel</span><span style="color:#b9bece">URL</span><div style="background:#17181d;padding:12px 14px;border-radius:6px">Lower Thirds</div><div id="du" style="background:#17181d;padding:12px 14px;border-radius:6px">http://localhost:3000/dock.html</div></div><div style="text-align:right;margin-top:30px"><span class="bot az" id="apl">Aplicar</span> <span class="bot">Fechar</span></div>`, 'left:380px;top:150px;width:1150px');
+const barra = `<div class="jan" style="left:0;top:0;width:1100px"><div class="c" style="padding:12px 20px;display:flex;gap:34px"><span>Arquivo</span><span>Editar</span><span>Visualizar</span><span id="pain">Painéis</span><span>Perfil</span><span>Ferramentas</span><span>Ajuda</span></div></div>`;
+export default {
+  codigo: 'P02', titulo: 'Colocar no OBS', linhaAbertura: 'A tarja na transmissão e o painel dentro do OBS.', manual: 'Colocar no OBS',
+  abertura: 'Neste vídeo, você vai colocar a tarja com o nome na transmissão, e o painel de controle dentro do OBS.',
+  fechamento: 'Pronto! O OBS já mostra as tarjas, e você controla tudo pelo painel.',
+  resultado: 'A tarja aparece na transmissão e o painel fica dentro do OBS.',
+  palco: 'cheio', esquema: fontes(['Câmera']) + NOTA_OBS,
+  cenas: [
+    { fala: 'No OBS, escolha a cena. No quadro Fontes, clique no mais, e depois em Navegador.', acao: async ({ g, e }) => { await g.espera(2300); await g.tocar(e.locator('#mais')); await g.esquema(fontes(['Câmera']) + menu + NOTA_OBS); await g.tocar(e.locator('#nav'), 700); } },
+    { fala: 'Em URL, coloque este endereço, que termina em overlay.', acao: async ({ g, e }) => { await g.esquema(fontes(['Câmera']) + props + NOTA_OBS); await g.destacar(e.locator('#url'), 2600, true); } },
+    { fala: 'O tamanho é 1920 por 1080.', acao: async ({ g, e }) => { await g.destacar(e.locator('#lar'), 900, true); await g.destacar(e.locator('#alt'), 900, true); } },
+    { fala: 'Deixe desmarcada a opção de desligar a fonte quando não estiver visível. E clique em OK.', acao: async ({ g, e }) => { await g.destacar(e.locator('#desl'), 2800, true); await g.tocar(e.locator('#ok')); } },
+    { fala: 'Na lista, a fonte precisa ficar acima da câmera. Repita isso em cada cena que vai mostrar a tarja.', acao: async ({ g, e }) => { await g.esquema(fontes(['Lower Thirds', 'Câmera']) + NOTA_OBS); await g.destacar(e.locator('#f0'), 2600, true); } },
+    { fala: 'Agora, o painel de controle. No menu Painéis, escolha Painéis personalizáveis com URL.', acao: async ({ g, e }) => { await g.esquema(barra + NOTA_OBS); await g.espera(1300); await g.tocar(e.locator('#pain')); await g.esquema(`${barra}<div class="jan" style="left:390px;top:66px;width:560px"><div class="c" style="padding:10px"><div class="lin">Redefinir painéis</div><div class="lin">Bloquear painéis</div><div class="lin" id="per">Painéis personalizáveis com URL...</div></div></div>${NOTA_OBS}`); await g.tocar(e.locator('#per'), 800); } },
+    { fala: 'Dê o nome Lower Thirds, cole o endereço que termina em dock, e clique em Aplicar.', acao: async ({ g, e }) => { await g.esquema(barra + docks + NOTA_OBS); await g.espera(700); await g.destacar(e.locator('#du'), 2200, true); await g.tocar(e.locator('#apl')); } },
+    { fala: 'O painel aparece no OBS. Clique em TAKE para testar: a tarja entra na tela.', acao: async (c) => { await c.g.palco('duplo'); await c.g.espera(1500); await c.g.tocar(take(c.d, 1)); await noAr(c); await c.g.espera(1800); } },
+  ],
+};
