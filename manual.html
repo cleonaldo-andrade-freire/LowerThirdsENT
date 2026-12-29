@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual do Lower Thirds ENT</title>
+<meta name="description" content="Manual do Lower Thirds ENT: instalar, colocar no OBS, preparar o culto, operar ao vivo e resolver problemas.">
+<link rel="stylesheet" href="ajuda.css">
+<style>
+html{scroll-padding-top:24px}
+.corpo{display:grid;gap:0 64px;padding-top:40px;padding-bottom:72px}
+@media(min-width:1000px){.corpo{grid-template-columns:250px minmax(0,1fr)}.indice{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto}}
+.indice h2{font-size:17px;letter-spacing:0;margin:0 0 6px}
+.indice h2:not(:first-child){margin-top:18px}
+.indice ul{list-style:none;margin:0;padding:0}
+.indice a{display:block;padding:5px 0;text-decoration:none;color:var(--suave);font-size:17px;line-height:1.35}
+.indice a:hover{color:var(--tinta);text-decoration:underline}
+article{max-width:780px}
+section{padding-top:56px}
+section:first-of-type{padding-top:0}
+@media(max-width:999px){section:first-of-type{padding-top:40px}}
+section>h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:22px;margin:34px 0 8px;letter-spacing:-.01em}
+section p{margin:12px 0}
+.video{display:inline-flex;align-items:center;gap:10px;margin-top:12px;font-weight:600;text-decoration:none}
+.video::before{content:"";width:0;height:0;border-left:13px solid var(--ar);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.video:hover{text-decoration:underline}
+ol,ul{padding-left:1.3em;margin:12px 0}
+li{margin:8px 0;padding-left:4px}
+ol>li::marker{font-weight:800;font-variant-numeric:tabular-nums}
+figure{margin:24px 0}
+figure img{display:block;width:100%;height:auto;border-radius:10px}
+figcaption{font-size:16px;color:var(--suave);margin-top:8px}
+/* Botões citados no texto: com a cor que têm no painel */
+.b{display:inline-block;background:#34374a;color:#fff;border-radius:5px;padding:1px 9px;font-size:.84em;font-weight:700;line-height:1.55;white-space:nowrap}
+.b.v{background:var(--take)}.b.r{background:#c42f2f}.b.a{background:var(--azul)}
+kbd{font:600 .84em Archivo,sans-serif;background:var(--branco);border:1px solid #b9bdc9;border-bottom-width:3px;border-radius:5px;padding:1px 8px;white-space:nowrap}
+code{font:.88em Consolas,ui-monospace,monospace;background:#e6e8ee;border-radius:4px;padding:2px 6px;overflow-wrap:anywhere}
+.aviso{background:var(--atencao);border-radius:8px;padding:14px 18px;margin:18px 0}
+.rolar{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--linha)}
+th{font-weight:700;border-bottom:2px solid var(--tinta)}
+.copiar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 2px}
+.copiar button{border:1px solid #b9bdc9;background:var(--branco);border-radius:6px;padding:3px 12px;font-size:15px;font-weight:600}
+.modelos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;list-style:none;padding:0;margin:14px 0}
+.modelos li{margin:0;padding:0;font-size:16px;line-height:1.35}
+.modelos img{display:block;width:100%;height:auto;border-radius:7px;margin-bottom:6px}
+details{border-bottom:1px solid var(--linha)}
+summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:19px}
+details>div{padding:0 0 16px}
+@media print{.indice,.menu,.copiar button,.video{display:none}.topo{background:none;color:#000}.lede{color:#333}.corpo{display:block}figure,li,tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="in">
+  <nav class="menu"><a class="marca" href="./">Lower Thirds <i>ENT</i></a><a href="./">Vídeos</a><a href="manual.html" aria-current="page">Manual</a><a href="/dock.html" class="so-app" hidden>Abrir o painel</a></nav>
+  <h1>Manual do operador</h1>
+  <p class="lede">Como pôr nomes, títulos e redes sociais na transmissão do culto. Cada capítulo tem um vídeo curto que mostra a mesma coisa na tela.</p>
+</div></header>
+
+<div class="in corpo">
+<nav class="indice" aria-label="Capítulos">
+  <h2>Primeiros passos</h2>
+  <ul><li><a href="#ligar">Ligar o sistema</a></li><li><a href="#obs">Colocar no OBS</a></li><li><a href="#painel">Conhecer o painel</a></li></ul>
+  <h2>Preparar o culto</h2>
+  <ul><li><a href="#culto">Preparar o culto</a></li><li><a href="#criar">Criar e editar uma tarja</a></li><li><a href="#modelos">Modelos</a></li><li><a href="#posicao">Posição e tamanho</a></li><li><a href="#lista">Organizar a lista</a></li></ul>
+  <h2>Ao vivo</h2>
+  <ul><li><a href="#durante">Durante o culto</a></li><li><a href="#atalhos">Teclas de atalho no OBS</a></li><li><a href="#macrodeck">Botões no Macro Deck</a></li><li><a href="#problemas">Quando algo não funciona</a></li></ul>
+</nav>
+
+<article>
+<section id="ligar">
+  <h2>Ligar o sistema</h2>
+  <a class="video" href="./#P01">Ver o vídeo</a>
+  <p>O sistema roda no mesmo computador do OBS. Ele precisa estar ligado para as tarjas aparecerem.</p>
+  <ol>
+    <li>Instale o <a href="https://nodejs.org">Node.js</a>, versão LTS. Só é preciso fazer isso uma vez.</li>
+    <li>Abra a pasta do sistema e clique duas vezes em <code>iniciar.bat</code>. Na primeira vez ele baixa o que falta, então precisa de internet.</li>
+    <li>Quando aparecer "Lower Thirds ENT rodando", está ligado. Deixe a janela aberta: se ela fechar, o sistema desliga.</li>
+    <li>Abra <code>http://localhost:3000</code> no navegador. A bolinha verde no alto do painel confirma a conexão.</li>
+  </ol>
+  <h3>Ligar junto com o Windows</h3>
+  <p>Feche a janela do <code>iniciar.bat</code>, clique duas vezes em <code>instalar-servico.bat</code> e aceite o aviso de administrador. O sistema passa a ligar sozinho com o computador, sem janela aberta. Para desfazer, use o <code>remover-servico.bat</code>.</p>
+  <h3>Usar o painel em outro aparelho</h3>
+  <p>Na pasta do sistema, abra o terminal e rode <code>npm run start:lan</code> no lugar do <code>iniciar.bat</code>. O endereço para o tablet ou celular aparece na janela, na linha "Rede local".</p>
+  <div class="aviso">O painel não tem senha. Nesse modo, qualquer pessoa na mesma rede consegue mexer nas tarjas. Use uma rede só da equipe, nunca o Wi-Fi dos visitantes.</div>
+</section>
+
+<section id="obs">
+  <h2>Colocar no OBS</h2>
+  <a class="video" href="./#P02">Ver o vídeo</a>
+  <h3>A tarja na transmissão</h3>
+  <ol>
+    <li>Escolha a cena. No quadro <b>Fontes</b>, clique em <b>+</b> e em <b>Navegador</b>.</li>
+    <li>Em <b>URL</b>, cole este endereço:<div class="copiar"><code>http://localhost:3000/overlay.html</code><button type="button">Copiar</button></div></li>
+    <li>Coloque <b>1920</b> na largura e <b>1080</b> na altura.</li>
+    <li>Deixe <b>desmarcada</b> a opção que desliga a fonte quando ela não está visível.</li>
+    <li>Confirme e arraste a fonte para cima da câmera na lista.</li>
+  </ol>
+  <p>Repita em cada cena que vai mostrar tarjas. Em vez de criar de novo, você pode copiar a fonte e colar como referência nas outras cenas.</p>
+  <h3>O painel dentro do OBS</h3>
+  <ol>
+    <li>No menu <b>Painéis</b>, escolha <b>Painéis personalizáveis com URL</b>.</li>
+    <li>No nome, escreva <b>Lower Thirds</b>. Na URL, cole:<div class="copiar"><code>http://localhost:3000/dock.html</code><button type="button">Copiar</button></div></li>
+    <li>Clique em <b>Aplicar</b>. O painel aparece solto: arraste para encaixar onde preferir.</li>
+  </ol>
+</section>
+
+<section id="painel">
+  <h2>Conhecer o painel</h2>
+  <a class="video" href="./#P03">Ver o vídeo</a>
+  <p><b>Tarja</b> é a faixa com o nome que aparece na transmissão, também chamada de lower third. Cada linha do painel é uma tarja pronta, e o número dela é o <b>slot</b>.</p>
+  <figure><img src="img/painel.jpg" width="1800" height="914" alt="À esquerda, a transmissão com a tarja de Rafael Monteiro. À direita, o painel com seis tarjas e a primeira acesa em vermelho." loading="lazy"><figcaption>À direita, o painel. A linha vermelha é a que está no ar.</figcaption></figure>
+  <div class="rolar"><table>
+    <tr><th>No painel</th><th>O que faz</th></tr>
+    <tr><td><span class="b v">TAKE</span></td><td>Põe a tarja no ar. Se houver outra, ela sai e a nova entra.</td></tr>
+    <tr><td><span class="b r">HIDE</span></td><td>Tira do ar na hora.</td></tr>
+    <tr><td><b>ON AIR</b></td><td>Há tarja no ar. O número ao lado são os segundos que faltam para ela sair sozinha.</td></tr>
+    <tr><td><b>⏱ 6s</b></td><td>Tempo que a tarja fica na tela. Sem esse relógio, ela fica até você tirar.</td></tr>
+    <tr><td><b>Bolinha</b></td><td>Verde: conectado. Vermelha: o sistema está desligado.</td></tr>
+    <tr><td><span class="b">⚙ Slots 1–6</span></td><td>Prepara o culto em uma tela só.</td></tr>
+    <tr><td><span class="b a">+</span></td><td>Cria uma tarja.</td></tr>
+    <tr><td><span class="b">↗</span></td><td>Abre o painel no navegador, com mais espaço.</td></tr>
+    <tr><td><span class="b">?</span></td><td>Abre os vídeos e este manual.</td></tr>
+  </table></div>
+</section>
+
+<section id="culto">
+  <h2>Preparar o culto</h2>
+  <a class="video" href="./#C01">Ver o vídeo</a>
+  <p>Clique em <span class="b">⚙ Slots 1–6</span>. Cada cartão é uma posição fixa, igual à dos atalhos e dos botões do tablet.</p>
+  <div class="rolar"><table>
+    <tr><th>Slot</th><th>Para quê</th><th>O que preencher</th></tr>
+    <tr><td>1</td><td>Ministro de louvor</td><td>Nome e foto</td></tr>
+    <tr><td>2</td><td>Orador</td><td>Nome e foto</td></tr>
+    <tr><td>3</td><td>Mensagem</td><td>Título da pregação</td></tr>
+    <tr><td>4</td><td>YouTube</td><td>Nome do canal e logo</td></tr>
+    <tr><td>5</td><td>Instagram</td><td>@ do perfil e logo</td></tr>
+    <tr><td>6</td><td>Livre</td><td>O que precisar: um testemunho, um convidado</td></tr>
+  </table></div>
+  <figure><img src="img/culto.jpg" width="890" height="910" alt="Tela Configurar culto com seis cartões: ministro de louvor, orador, mensagem, YouTube, Instagram e livre." loading="lazy"><figcaption>Todo domingo, você só muda o que é diferente.</figcaption></figure>
+  <ul>
+    <li><b>A pessoa já está cadastrada?</b> Escolha o nome dela em <b>Slot usado</b>. Ela troca de lugar com quem estava ali.</li>
+    <li><b>É alguém novo?</b> Em <b>Slot usado</b>, escolha <b>➕ Novo cadastro</b> e escreva o nome. Quem estava ali continua salvo no fim da lista.</li>
+    <li><b>Foto:</b> clique no quadro, arraste a imagem ou cole com <kbd>Ctrl</kbd> <kbd>V</kbd>.</li>
+  </ul>
+  <p>No fim, clique em <span class="b a">Salvar slots</span>.</p>
+  <div class="aviso">Escrever um nome novo por cima do antigo, sem escolher Novo cadastro, apaga o cadastro antigo. Para guardar os dois, use Novo cadastro.</div>
+</section>
+
+<section id="criar">
+  <h2>Criar e editar uma tarja</h2>
+  <a class="video" href="./#C02">Ver o vídeo</a>
+  <p>Para criar, clique em <span class="b a">+</span>. Para mudar uma que já existe, clique no lápis dela.</p>
+  <ol>
+    <li>Escreva o <b>nome</b> e, se quiser, a <b>função</b>.</li>
+    <li>Coloque a <b>foto</b>. Sem foto, aparecem as iniciais do nome.</li>
+    <li>Escolha o <b>modelo</b>, que é o visual da tarja.</li>
+    <li>Em <b>Auto-Hide</b>, escreva em quantos segundos ela sai sozinha. Com <b>0</b>, ela fica até você tirar.</li>
+    <li>Clique em <span class="b a">Salvar</span> para guardar, ou em <span class="b v">Salvar e TAKE</span> para guardar e pôr no ar.</li>
+  </ol>
+  <figure><img src="img/criar.jpg" width="890" height="910" alt="Tela de nova tarja, com a prévia em cima e os campos de nome, função, foto, modelo e Auto-Hide." loading="lazy"><figcaption>A prévia, no alto, não vai para o ar.</figcaption></figure>
+  <p>As fotos podem ser PNG, JPG, WEBP ou GIF, com até 15 MB.</p>
+</section>
+
+<section id="modelos">
+  <h2>Modelos</h2>
+  <a class="video" href="./#C03">Ver o vídeo</a>
+  <p>São 23 visuais. Abra a tarja no lápis, troque o campo <b>Modelo</b> e veja o resultado na prévia. O botão <span class="b">▶ Animar</span> repete a entrada.</p>
+  <p><b>Para um versículo</b>, use o modelo Versículo: o texto vai no campo do nome, e a referência no campo da função.</p>
+  <!--MODELOS-->
+  <h3>Igreja</h3>
+  <ul class="modelos">
+    <li><img src="img/modelos/worship.jpg" width="600" height="240" alt="" loading="lazy">Louvor / Ministrante</li>
+    <li><img src="img/modelos/verse.jpg" width="600" height="240" alt="" loading="lazy">Versículo (nome = texto, função = referência)</li>
+    <li><img src="img/modelos/elegant.jpg" width="600" height="240" alt="" loading="lazy">Elegante</li>
+    <li><img src="img/modelos/ribbon.jpg" width="600" height="240" alt="" loading="lazy">Ribbon (casamentos, batismos, cerimônias)</li>
+    <li><img src="img/modelos/spotlight.jpg" width="600" height="240" alt="" loading="lazy">Spotlight (testemunho / entrevista)</li>
+    <li><img src="img/modelos/classic.jpg" width="600" height="240" alt="" loading="lazy">TV Clássica</li>
+  </ul>
+  <h3>YouTube / Redes</h3>
+  <ul class="modelos">
+    <li><img src="img/modelos/subscribe.jpg" width="600" height="240" alt="" loading="lazy">Inscreva-se (nome = canal)</li>
+    <li><img src="img/modelos/instagram.jpg" width="600" height="240" alt="" loading="lazy">Instagram — Seguir (nome = @perfil)</li>
+    <li><img src="img/modelos/gradient.jpg" width="600" height="240" alt="" loading="lazy">Gradient Social</li>
+    <li><img src="img/modelos/podcast.jpg" width="600" height="240" alt="" loading="lazy">Podcast</li>
+    <li><img src="img/modelos/stack.jpg" width="600" height="240" alt="" loading="lazy">Tags Empilhadas</li>
+    <li><img src="img/modelos/soft.jpg" width="600" height="240" alt="" loading="lazy">Soft Card</li>
+    <li><img src="img/modelos/split.jpg" width="600" height="240" alt="" loading="lazy">Split Block</li>
+    <li><img src="img/modelos/inline.jpg" width="600" height="240" alt="" loading="lazy">Linha Única (webinar)</li>
+  </ul>
+  <h3>Corporativo / Neutro</h3>
+  <ul class="modelos">
+    <li><img src="img/modelos/modern.jpg" width="600" height="240" alt="" loading="lazy">Modern Glass</li>
+    <li><img src="img/modelos/clean.jpg" width="600" height="240" alt="" loading="lazy">Clean Corporate</li>
+    <li><img src="img/modelos/frosted.jpg" width="600" height="240" alt="" loading="lazy">Frosted Light</li>
+    <li><img src="img/modelos/minimal.jpg" width="600" height="240" alt="" loading="lazy">Minimal</li>
+    <li><img src="img/modelos/outline.jpg" width="600" height="240" alt="" loading="lazy">Outline (molduras)</li>
+  </ul>
+  <h3>Jornalismo / Outros</h3>
+  <ul class="modelos">
+    <li><img src="img/modelos/news.jpg" width="600" height="240" alt="" loading="lazy">Broadcast News</li>
+    <li><img src="img/modelos/breaking.jpg" width="600" height="240" alt="" loading="lazy">Plantão / Ao Vivo</li>
+    <li><img src="img/modelos/sports.jpg" width="600" height="240" alt="" loading="lazy">Esportes</li>
+    <li><img src="img/modelos/cyber.jpg" width="600" height="240" alt="" loading="lazy">Cybertech</li>
+  </ul>
+  <!--/MODELOS-->
+</section>
+
+<section id="posicao">
+  <h2>Posição e tamanho</h2>
+  <a class="video" href="./#C04">Ver o vídeo</a>
+  <p>Abra a tarja no lápis. Na prévia, <b>arraste</b> para mudar o lugar e <b>puxe a bolinha azul</b> para mudar o tamanho. O botão <span class="b">↺ Padrão</span> volta ao começo.</p>
+  <p>Para ajustar melhor, clique em <span class="b">⛶ Tamanho real</span>. Dentro do OBS, prefira <span class="b">↗ Janela</span>, que abre a mesma edição no navegador.</p>
+  <figure><img src="img/posicao.jpg" width="1800" height="776" alt="Tela em tamanho real, com linhas tracejadas da área segura e a tarja encaixada no canto de baixo." loading="lazy"><figcaption>As linhas tracejadas são a área segura. Dentro delas, a TV não corta a tarja.</figcaption></figure>
+  <ul>
+    <li><b>Ímã:</b> encaixa a tarja nas linhas de segurança.</li>
+    <li><b>Guias:</b> mostra ou esconde essas linhas.</li>
+    <li><b>Fundo:</b> simula com uma imagem do culto ou com a câmera. Só muda a prévia. A câmera pode não abrir se o OBS já estiver usando.</li>
+  </ul>
+</section>
+
+<section id="lista">
+  <h2>Organizar a lista</h2>
+  <a class="video" href="./#C05">Ver o vídeo</a>
+  <p>O número importa. O atalho e o botão do slot 1 sempre chamam quem está na primeira linha, seja quem for.</p>
+  <ul>
+    <li><b>Mudar a ordem:</b> segure nos pontinhos, à esquerda da linha, e arraste.</li>
+    <li><b>Trocar dois de lugar:</b> clique no número de um e depois no número do outro. <kbd>Esc</kbd> cancela.</li>
+    <li><b>Excluir:</b> clique no <b>×</b> e clique de novo em <b>Excluir?</b>. Se foi sem querer, espere: o botão volta ao normal.</li>
+  </ul>
+  <div class="aviso">Não dá para desfazer uma exclusão depois de confirmar.</div>
+</section>
+
+<section id="durante">
+  <h2>Durante o culto</h2>
+  <a class="video" href="./#V01">Ver o vídeo</a>
+  <h3>Antes de começar</h3>
+  <ol>
+    <li>Veja se a bolinha está verde.</li>
+    <li>Confira os nomes e as fotos do dia.</li>
+    <li>Antes de entrar ao vivo, dê um <span class="b v">TAKE</span> em cada tarja e veja se ela aparece no OBS.</li>
+  </ol>
+  <h3>Atalhos do teclado</h3>
+  <p>Funcionam com o painel selecionado. Se não responderem, clique em um espaço vazio do painel.</p>
+  <div class="rolar"><table>
+    <tr><th>Teclas</th><th>O que faz</th></tr>
+    <tr><td><kbd>Alt</kbd> <kbd>1</kbd> a <kbd>9</kbd></td><td>Põe no ar o slot com esse número</td></tr>
+    <tr><td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>H</kbd></td><td>Tira do ar</td></tr>
+    <tr><td><kbd>Alt</kbd> <kbd>N</kbd></td><td>Cria uma tarja</td></tr>
+    <tr><td><kbd>Alt</kbd> <kbd>C</kbd></td><td>Prepara o culto (slots 1 a 6)</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>Na edição, salva</td></tr>
+    <tr><td><kbd>Ctrl</kbd> <kbd>Enter</kbd></td><td>Na edição, salva e põe no ar</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Fecha a edição sem salvar</td></tr>
+  </table></div>
+</section>
+
+<section id="atalhos">
+  <h2>Teclas de atalho no OBS</h2>
+  <a class="video" href="./#V02">Ver o vídeo</a>
+  <p>Estas teclas são do próprio OBS e não dependem de o painel estar selecionado.</p>
+  <ol>
+    <li>No OBS, abra <b>Ferramentas</b> e <b>Scripts</b>.</li>
+    <li>Clique em <b>+</b> e escolha <code>obs-lowerthirds-hotkeys.lua</code>, na pasta do sistema.</li>
+    <li>Clique em <b>Testar: TAKE no Slot 1</b>. A tarja precisa aparecer.</li>
+    <li>Abra <b>Configurações</b>, <b>Teclas de atalho</b>, e procure por <b>Lower Thirds</b>.</li>
+    <li>Clique no campo de cada linha e aperte a tecla. Há linhas para os slots 1 a 20, para TAKE, HIDE e para alternar entre exibir e ocultar.</li>
+  </ol>
+</section>
+
+<section id="macrodeck">
+  <h2>Botões no Macro Deck</h2>
+  <a class="video" href="./#V03">Ver o vídeo</a>
+  <figure><img src="img/tablet.jpg" width="1160" height="652" alt="Tablet com sete botões de cena na linha de cima e, embaixo, seis botões de tarja e o de ofertas." loading="lazy"><figcaption>Em cima, as cenas do OBS. Embaixo, as tarjas dos slots 1 a 6 e a cena das ofertas.</figcaption></figure>
+  <h3>Montar os botões (uma vez só)</h3>
+  <p>Os passos valem para o Macro Deck 3.</p>
+  <ol>
+    <li>No Macro Deck, importe as imagens da pasta <code>macro-deck/icones/png/com-texto</code>.</li>
+    <li>Saia do Macro Deck pelo ícone ao lado do relógio, em <b>Sair</b>. Só fechar a janela não basta.</li>
+    <li>Na pasta do sistema, abra o terminal e rode <code>node macro-deck/criar-deck.js</code>.</li>
+    <li>Abra o Macro Deck de novo. Os botões estão na pasta Home.</li>
+  </ol>
+  <div class="aviso">Isso substitui os botões que já estavam na pasta Home. O perfil anterior fica guardado ao lado do novo, com o final <code>.antes-deck-culto</code>.</div>
+  <h3>Botões de cena</h3>
+  <ul>
+    <li>No OBS, em <b>Ferramentas</b>, abra as configurações do <b>servidor WebSocket</b> e ligue o servidor.</li>
+    <li>Se ele tiver senha, crie na pasta do sistema o arquivo <code>obs-config.json</code> com <code>{"url":"ws://127.0.0.1:4455","password":"sua senha"}</code>.</li>
+    <li>O nome da cena no OBS precisa ser igual ao do botão: <b>Câmera Fixa</b>, <b>Câmera Palco</b>, <b>Gimbal 1</b>, <b>Gimbal 2</b>, <b>Gimbal 3</b>, <b>PTZ</b>, <b>Projeção Holyrics</b> e <b>Ofertas e Dízimos</b>. Para usar outros nomes, mude em <code>macro-deck/criar-deck.js</code> e rode de novo.</li>
+  </ul>
+  <p>Quem prefere montar os botões à mão encontra todos os endereços no arquivo <code>README.md</code>, na pasta do sistema.</p>
+</section>
+
+<section id="problemas">
+  <h2>Quando algo não funciona</h2>
+  <a class="video" href="./#V04">Ver o vídeo</a>
+  <p>Siga esta ordem: bolinha, TAKE, fonte no OBS.</p>
+  <details open><summary>A bolinha está vermelha ou o painel não abre</summary><div>O sistema está desligado. Abra o <code>iniciar.bat</code>. O painel se conecta sozinho em alguns segundos. Se você instalou o serviço, reinicie o <b>Lower Thirds ENT</b> no aplicativo <b>Serviços</b> do Windows.</div></details>
+  <details><summary>Aparece ON AIR, mas a tarja não está na transmissão</summary><div>O problema está no OBS. Veja se a fonte está na cena que está no ar, se está visível e se fica acima da câmera. Depois, abra as propriedades da fonte e atualize a página dela.</div></details>
+  <details><summary>A tarja some rápido demais, ou não some</summary><div>Abra a tarja no lápis e mude os segundos em <b>Auto-Hide</b>. Com 0, ela só sai quando você clicar em HIDE.</div></details>
+  <details><summary>O botão do tablet chama a pessoa errada</summary><div>O botão chama a posição, não a pessoa. Veja quem está naquele número e <a href="#lista">troque os dois de lugar</a>.</div></details>
+  <details><summary>Os botões de cena não trocam a câmera</summary><div>Confira se o servidor WebSocket do OBS está ligado, se a senha está certa e se o nome da cena é igual ao do botão. Veja <a href="#macrodeck">Botões de cena</a>.</div></details>
+  <details><summary>O iniciar.bat diz que a porta 3000 está em uso</summary><div>O sistema já está ligado, provavelmente pelo serviço do Windows. Abra <code>http://localhost:3000</code> para conferir. Não é preciso abrir o <code>iniciar.bat</code>.</div></details>
+  <details><summary>Troquei de computador. Como levo as tarjas?</summary><div>Copie o arquivo <code>presets.json</code> e a pasta <code>uploads</code>, onde ficam as fotos, para a pasta do sistema no computador novo. Faça isso com o sistema desligado.</div></details>
+</section>
+</article>
+</div>
+
+<footer class="rodape"><div class="in">Pessoas, fotos e igreja das imagens são fictícias. Prefere assistir? <a href="./">Veja os vídeos</a>.</div></footer>
+<script>
+if (/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname)) document.querySelector('.so-app').hidden = false;
+document.querySelectorAll('.copiar button').forEach((b) => {
+  b.onclick = async () => {
+    const c = b.previousElementSibling;
+    try { await navigator.clipboard.writeText(c.textContent); b.textContent = 'Copiado'; setTimeout(() => (b.textContent = 'Copiar'), 1800); }
+    catch { getSelection().selectAllChildren(c); }   // sem permissão: deixa selecionado para Ctrl+C
+  };
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajuda do Lower Thirds ENT</title>
+<meta name="description" content="Vídeos curtos e manual do Lower Thirds ENT: pôr nomes, mensagens e redes sociais na transmissão do culto pelo OBS.">
+<link rel="stylesheet" href="ajuda.css">
+<style>
+.palco{display:grid;gap:28px;margin-top:32px;scroll-margin-top:16px}
+@media(min-width:960px){.palco{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:center}}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#000;outline:3px solid var(--linha-e)}
+.agora h2{font-size:clamp(26px,3vw,38px)}
+.agora p{color:var(--suave-e);margin-top:10px}
+.erro{background:#3a1d20;color:#ffb4b4!important;border-radius:8px;padding:10px 14px}
+.bts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.trilhas{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--linha)}
+.trilha{min-height:48px;padding:0 18px;border:0;background:none;font-weight:600;color:var(--suave);border-bottom:4px solid transparent;margin-bottom:-2px}
+.trilha:hover{color:var(--tinta)}
+.trilha[aria-selected=true]{color:var(--tinta);border-color:var(--ar)}
+.sobre{margin:24px 0 18px;color:var(--suave)}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:26px 20px;list-style:none;padding:0;margin:0}
+.vid{width:100%;display:block;text-align:left;background:none;border:0;padding:0}
+.capa{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:var(--escuro);outline:3px solid transparent;outline-offset:3px}
+.capa img{display:block;width:100%;height:100%;object-fit:cover}
+.capa span{position:absolute;right:8px;bottom:8px;background:rgba(8,9,12,.82);color:#fff;border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.vid:hover .capa{outline-color:var(--linha)}
+.vid[aria-current] .capa{outline-color:var(--ar)}
+.vid b{display:block;margin-top:12px;font-size:19px;line-height:1.25}
+.vid small{display:block;margin-top:3px;color:var(--suave);font-size:15.5px}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="in">
+    <nav class="menu"><a class="marca" href="./">Lower Thirds <i>ENT</i></a><a href="./" aria-current="page">Vídeos</a><a href="manual.html">Manual</a><a href="/dock.html" class="so-app" hidden>Abrir o painel</a></nav>
+    <h1>Aprenda em vídeos curtos</h1>
+    <p class="lede" id="resumo"></p>
+    <div class="palco" id="palco">
+      <video id="player" controls playsinline preload="metadata"></video>
+      <section class="agora" aria-live="polite">
+        <h2 id="aTitulo"></h2>
+        <p id="aResumo"></p>
+        <p class="erro" id="erro" hidden>O vídeo não carregou. Confira se a pasta "videos" está ao lado desta página.</p>
+        <div class="bts"><button class="bt" id="ant">Anterior</button><button class="bt pri" id="seg">Próximo</button></div>
+        <p><a id="aManual" href="manual.html">Ler o passo a passo no manual</a></p>
+      </section>
+    </div>
+  </div>
+</header>
+
+<main class="in" style="padding-top:36px;padding-bottom:64px">
+  <div class="trilhas" role="tablist" aria-label="Assuntos" id="trilhas"></div>
+  <div id="painel" role="tabpanel"><p class="sobre" id="tTexto"></p><ul class="lista" id="lista"></ul></div>
+</main>
+
+<footer class="rodape"><div class="in">Pessoas, fotos e igreja dos vídeos são fictícias. As telas do OBS aparecem em esquema.</div></footer>
+
+<!-- Preenchido por treinamento/videos/preparar.mjs a partir de lista.json. Não edite aqui. -->
+<script type="application/json" id="dados">{"trilhas":[{"id":"inicio","nome":"Primeiros passos","texto":"Para quem vai instalar e usar pela primeira vez. Assista na ordem."},{"id":"preparar","nome":"Preparar o culto","texto":"O que fazer antes de a transmissão começar."},{"id":"aovivo","nome":"Ao vivo","texto":"Para operar durante o culto, sem susto."}],"videos":[{"cod":"P01","trilha":"inicio","titulo":"Ligar o sistema","dur":"1:01","resumo":"Do primeiro clique à bolinha verde no painel.","manual":"ligar"},{"cod":"P02","trilha":"inicio","titulo":"Colocar no OBS","dur":"1:01","resumo":"A tarja na transmissão e o painel dentro do OBS.","manual":"obs"},{"cod":"P03","trilha":"inicio","titulo":"Conhecer o painel","dur":"0:56","resumo":"Pôr no ar, trocar e tirar.","manual":"painel"},{"cod":"C01","trilha":"preparar","titulo":"Preparar o culto","dur":"1:02","resumo":"Louvor, orador, mensagem e redes sociais, de uma vez.","manual":"culto"},{"cod":"C02","trilha":"preparar","titulo":"Criar uma tarja","dur":"0:45","resumo":"Nome, função, foto e o tempo na tela.","manual":"criar"},{"cod":"C03","trilha":"preparar","titulo":"Escolher o modelo","dur":"0:56","resumo":"23 visuais, e como mostrar um versículo.","manual":"modelos"},{"cod":"C04","trilha":"preparar","titulo":"Posição e tamanho","dur":"1:02","resumo":"Arraste a tarja para onde ela deve ficar.","manual":"posicao"},{"cod":"C05","trilha":"preparar","titulo":"Organizar a lista","dur":"0:46","resumo":"Mudar a ordem, trocar dois de lugar e excluir.","manual":"lista"},{"cod":"V01","trilha":"aovivo","titulo":"Durante o culto","dur":"0:56","resumo":"A sequência de um culto e os atalhos do teclado.","manual":"durante"},{"cod":"V02","trilha":"aovivo","titulo":"Teclas de atalho no OBS","dur":"0:48","resumo":"Uma tecla do teclado para cada tarja.","manual":"atalhos"},{"cod":"V03","trilha":"aovivo","titulo":"Botões no tablet","dur":"0:58","resumo":"O Macro Deck chama as tarjas e troca as cenas do OBS.","manual":"macrodeck"},{"cod":"V04","trilha":"aovivo","titulo":"Quando algo não funciona","dur":"1:01","resumo":"O que conferir, na ordem certa.","manual":"problemas"}]}</script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const { trilhas: T, videos: V } = JSON.parse($('dados').textContent);
+const seg = (d) => { const [m, s] = d.split(':').map(Number); return m * 60 + s; };
+let atual = V.find((v) => v.cod === location.hash.slice(1).toUpperCase()) || V[0];
+let trilha = atual.trilha;
+// o link do painel só faz sentido quando a página é servida pelo próprio sistema
+if (/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname)) document.querySelector('.so-app').hidden = false;
+
+$('resumo').textContent = `São ${V.length} vídeos, um para cada tarefa, com voz e legenda. Ao todo, ${Math.round(V.reduce((s, v) => s + seg(v.dur), 0) / 60)} minutos.`;
+const no = (tag, attrs = {}, ...filhos) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) if (v !== null) e.setAttribute(k, v); e.append(...filhos); return e; };
+
+function desenhar() {
+  $('trilhas').replaceChildren(...T.map((t) => {
+    const b = no('button', { class: 'trilha', role: 'tab', id: 'tab-' + t.id, 'aria-controls': 'painel', 'aria-selected': t.id === trilha, tabindex: t.id === trilha ? 0 : -1 }, t.nome);
+    b.onclick = () => { trilha = t.id; desenhar(); $('tab-' + t.id).focus(); };
+    return b;
+  }));
+  $('painel').setAttribute('aria-labelledby', 'tab-' + trilha);
+  $('tTexto').textContent = T.find((x) => x.id === trilha).texto;
+  $('lista').replaceChildren(...V.filter((v) => v.trilha === trilha).map((v) => {
+    const b = no('button', { class: 'vid', 'aria-current': v === atual ? 'true' : null }, no('span', { class: 'capa' }, no('img', { src: `capas/${v.cod}.jpg`, alt: '', loading: 'lazy' }), no('span', {}, v.dur)), no('b', {}, v.titulo), no('small', {}, v.resumo));
+    b.onclick = () => { abrir(v, true); $('palco').scrollIntoView({ block: 'start' }); };
+    return no('li', {}, b);
+  }));
+}
+function abrir(v, iniciar) {
+  atual = v; trilha = v.trilha; $('erro').hidden = true;
+  const p = $('player');
+  p.poster = `capas/${v.cod}.jpg`; p.src = `videos/${v.cod}.mp4`;
+  $('aTitulo').textContent = v.titulo; $('aResumo').textContent = v.resumo; $('aManual').href = `manual.html#${v.manual}`;
+  $('ant').disabled = v === V[0]; $('seg').disabled = v === V.at(-1);
+  desenhar();
+  if (iniciar) { history.replaceState(null, '', '#' + v.cod); p.play().catch(() => {}); }
+}
+const andar = (n) => { const v = V[V.indexOf(atual) + n]; if (v) abrir(v, true); };
+$('ant').onclick = () => andar(-1);
+$('seg').onclick = () => andar(1);
+$('player').onended = () => andar(1);
+$('player').onerror = () => { $('erro').hidden = false; };
+addEventListener('hashchange', () => { const v = V.find((x) => x.cod === location.hash.slice(1).toUpperCase()); if (v && v !== atual) abrir(v, false); });
+$('trilhas').onkeydown = (e) => {
+  const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!n) return;
+  trilha = T[(T.findIndex((t) => t.id === trilha) + n + T.length) % T.length].id;
+  desenhar(); $('tab-' + trilha).focus();
+};
+abrir(atual, false);
+}
+</script>
+</body>
+</html>

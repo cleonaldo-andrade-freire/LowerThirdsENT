@@ -1,0 +1,31 @@
+/* Visual comum do portal de vídeos e do manual. As cores dos botões são as mesmas do painel. */
+@font-face{font-family:Archivo;src:url(fontes/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--escuro:#17181d;--escuro2:#262833;--linha-e:#33364a;--suave-e:#aab0c2;--papel:#f5f6f8;--branco:#fff;--tinta:#17181d;--suave:#565c6e;--linha:#d7dae2;
+--ar:#d63a3a;--take:#17813f;--azul:#2459c4;--atencao:#fff3d6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 18px/1.6 Archivo,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-stretch:108%;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--azul)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #5b8cff;outline-offset:3px;border-radius:4px}
+.in{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
+.topo{background:var(--escuro);color:#fff;padding:0 0 44px}
+.topo a{color:#fff}
+.menu{display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap;padding:20px 0;font-weight:600;font-size:17px}
+.menu a{text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
+.menu a:hover{border-color:var(--linha-e)}
+.menu a[aria-current]{border-color:var(--ar)}
+.menu .marca{margin-right:auto;font-weight:800;font-stretch:112%;font-size:20px;border:0}
+.marca i{font-style:normal;color:#ff6b6b}
+.topo h1{font-size:clamp(36px,5.4vw,64px);margin-top:26px;max-width:17ch}
+.lede{color:var(--suave-e);max-width:58ch;margin-top:14px;font-size:19px}
+.bt{min-height:48px;padding:0 22px;border-radius:8px;border:0;background:#34374a;color:#fff;font-weight:700}
+.bt:hover{background:#41455c}
+.bt.pri{background:var(--take)}
+.bt.pri:hover{background:#1a9148}
+.bt:disabled{opacity:.45;cursor:default}
+.rodape{background:var(--escuro);color:var(--suave-e);padding:26px 0;font-size:16px}
+.rodape a{color:#fff}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(max-width:560px){.menu .marca{flex-basis:100%}}
